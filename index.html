@@ -1,0 +1,4118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d1c">
+  <meta name="description" content="嘴硬观测局：35 个反应瞬间，15 个偏向维度，测出你是哪一种嘴硬。仅供娱乐与自我观察参考。">
+  <title>嘴硬观测局｜你是哪一种嘴硬？</title>
+  <style>
+    :root {
+      --night: #0b0d1c;
+      --night-2: #12152a;
+      --paper: #fff8eb;
+      --ink: #171522;
+      --muted: #686477;
+      --orange: #ff6b35;
+      --pink: #ff3f8f;
+      --lime: #c9f36b;
+      --yellow: #ffd84d;
+      --blue: #586cff;
+      --line: rgba(23, 21, 34, .14);
+      --white-line: rgba(255, 255, 255, .14);
+      --display: "Arial Black", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --body: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--night);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(88, 108, 255, .24), transparent 28rem),
+        radial-gradient(circle at 90% 35%, rgba(255, 63, 143, .15), transparent 24rem),
+        linear-gradient(180deg, #090b18 0%, #0e1122 52%, #090b18 100%);
+      font-family: var(--body);
+      overflow-x: hidden;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .app-shell {
+      position: relative;
+      width: min(100%, 590px);
+      min-height: 100vh;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .app-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image: radial-gradient(rgba(255,255,255,.6) .7px, transparent .7px);
+      background-size: 7px 7px;
+      mix-blend-mode: soft-light;
+      z-index: 50;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding: 14px 18px;
+      color: #fff;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      padding: 0;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 2px solid #fff;
+      border-radius: 11px 11px 11px 3px;
+      color: var(--ink);
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--pink);
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 900;
+      transform: rotate(-4deg);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.05;
+    }
+
+    .brand-copy strong {
+      font-family: var(--display);
+      font-size: 16px;
+      letter-spacing: .04em;
+    }
+
+    .brand-copy small {
+      margin-top: 4px;
+      color: rgba(255,255,255,.58);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .17em;
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      padding: 0 13px;
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .screen {
+      display: none;
+      min-height: calc(100vh - 64px);
+      animation: screenIn .34s ease both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      position: relative;
+      padding: 20px 18px 34px;
+      color: #fff;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: rgba(255,255,255,.8);
+      background: rgba(255,255,255,.055);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .hero-kicker i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 4px rgba(201,243,107,.12);
+    }
+
+    .hero h1 {
+      max-width: 520px;
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(54px, 15vw, 86px);
+      font-weight: 950;
+      line-height: .9;
+      letter-spacing: -.065em;
+      text-wrap: balance;
+    }
+
+    .hero h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--yellow);
+      text-shadow: 5px 5px 0 rgba(255,63,143,.42);
+    }
+
+    .hero h1 .marker {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+      color: var(--ink);
+      -webkit-text-stroke: 0;
+      transform: rotate(-2deg);
+    }
+
+    .hero h1 .marker::before {
+      content: "";
+      position: absolute;
+      inset: .08em -.08em .02em;
+      z-index: -1;
+      border-radius: .14em;
+      background: var(--lime);
+      box-shadow: 5px 6px 0 var(--pink);
+    }
+
+    .hero-lead {
+      max-width: 420px;
+      margin: 19px 0 0;
+      color: rgba(255,255,255,.74);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.75;
+    }
+
+    .hero-lead strong {
+      color: #fff;
+    }
+
+    .hero-stage {
+      position: relative;
+      height: 276px;
+      margin: 18px -10px 12px;
+    }
+
+    .stage-orbit {
+      position: absolute;
+      inset: 28px 34px 16px;
+      border: 1px dashed rgba(255,255,255,.19);
+      border-radius: 50%;
+      transform: rotate(-8deg);
+    }
+
+    .hero-sticker {
+      position: absolute;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      box-shadow: 7px 8px 0 rgba(0,0,0,.28);
+      background: var(--paper);
+    }
+
+    .hero-sticker svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-sticker.s1 {
+      left: 4%;
+      bottom: 14px;
+      z-index: 2;
+      width: 45%;
+      aspect-ratio: 1.12;
+      border-radius: 32px 32px 10px 32px;
+      transform: rotate(-6deg);
+    }
+
+    .hero-sticker.s2 {
+      top: 4px;
+      left: 33%;
+      z-index: 3;
+      width: 39%;
+      aspect-ratio: 1.08;
+      border-radius: 50%;
+      transform: rotate(5deg);
+      background: #ffe7ed;
+    }
+
+    .hero-sticker.s3 {
+      right: 3%;
+      bottom: 6px;
+      z-index: 1;
+      width: 42%;
+      aspect-ratio: 1.1;
+      border-radius: 12px 30px 30px 30px;
+      transform: rotate(7deg);
+      background: #dff9f4;
+    }
+
+    .float-note {
+      position: absolute;
+      z-index: 6;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 7px 9px;
+      color: var(--ink);
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 900;
+      transform: rotate(-4deg);
+    }
+
+    .float-note.n1 { left: 5%; top: 17px; }
+    .float-note.n2 { right: 3%; top: 64px; background: var(--lime); transform: rotate(5deg); }
+    .float-note.n3 { left: 39%; bottom: 2px; background: #ffb7d1; transform: rotate(2deg); font-size: 10px; }
+
+    .start-card {
+      position: relative;
+      margin-top: 14px;
+      border: 2px solid rgba(255,255,255,.13);
+      border-radius: 26px;
+      padding: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.045));
+      box-shadow: 0 24px 70px rgba(0,0,0,.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .spec {
+      border-radius: 16px;
+      padding: 11px 7px;
+      text-align: center;
+      background: rgba(255,255,255,.075);
+    }
+
+    .spec strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--yellow);
+      font-family: var(--display);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .spec span {
+      color: rgba(255,255,255,.66);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      border-radius: 17px;
+      padding: 0 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      background: var(--yellow);
+      box-shadow: 5px 6px 0 var(--pink);
+      font-family: var(--display);
+      font-size: 16px;
+      letter-spacing: .02em;
+    }
+
+    .primary-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 8px 0 var(--pink);
+    }
+
+    .primary-btn:active {
+      transform: translate(2px, 3px);
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+
+    .primary-btn.pink {
+      background: #ffafd0;
+      box-shadow: 5px 6px 0 var(--blue);
+    }
+
+    .secondary-btn {
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff;
+      background: rgba(255,255,255,.08);
+    }
+
+    .secondary-btn.light {
+      border-color: var(--line);
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .ghost-btn {
+      min-height: 42px;
+      border: 0;
+      color: rgba(255,255,255,.72);
+      background: transparent;
+      font-size: 13px;
+    }
+
+    .fine-print {
+      margin: 13px 2px 0;
+      color: rgba(255,255,255,.45);
+      font-size: 10px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .resume-note {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(201,243,107,.35);
+      border-radius: 15px;
+      padding: 10px 12px;
+      color: #e9ffc0;
+      background: rgba(201,243,107,.08);
+      font-size: 12px;
+    }
+
+    .resume-note.show { display: flex; }
+
+    .resume-note button {
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 999px;
+      padding: 6px 10px;
+      color: var(--ink);
+      background: var(--lime);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .section-block {
+      padding: 26px 18px 40px;
+      color: #fff;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 25px;
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: rgba(255,255,255,.5);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .feature-card {
+      position: relative;
+      min-height: 126px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 15px;
+      background: rgba(255,255,255,.055);
+    }
+
+    .feature-card.wide {
+      grid-column: 1 / -1;
+      min-height: 100px;
+      background: linear-gradient(120deg, rgba(255,107,53,.22), rgba(255,63,143,.08));
+    }
+
+    .feature-card b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--yellow);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 7px;
+      font-family: var(--display);
+      font-size: 18px;
+      line-height: 1.15;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .feature-doodle {
+      position: absolute;
+      right: -10px;
+      bottom: -14px;
+      width: 82px;
+      height: 82px;
+      border: 2px solid rgba(255,255,255,.25);
+      border-radius: 50%;
+      color: rgba(255,255,255,.18);
+      font-family: var(--display);
+      font-size: 42px;
+      display: grid;
+      place-items: center;
+      transform: rotate(9deg);
+    }
+
+    /* Quiz */
+    .quiz-wrap {
+      min-height: calc(100vh - 64px);
+      padding: 10px 18px 34px;
+      color: #fff;
+    }
+
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+
+    .tiny-btn {
+      border: 0;
+      padding: 8px 2px;
+      color: rgba(255,255,255,.66);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-counter {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .quiz-counter em {
+      color: var(--yellow);
+      font-style: normal;
+    }
+
+    .progress-track {
+      height: 8px;
+      margin: 8px 0 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--pink), var(--yellow), var(--lime));
+      box-shadow: 0 0 20px rgba(255,216,77,.42);
+      transition: width .28s ease;
+    }
+
+    .question-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 24px 18px 18px;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 24px 70px rgba(0,0,0,.34);
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      top: -48px;
+      right: -35px;
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: var(--yellow);
+      opacity: .85;
+    }
+
+    .question-card::after {
+      content: "";
+      position: absolute;
+      top: 36px;
+      right: 34px;
+      width: 44px;
+      height: 44px;
+      border: 7px solid var(--pink);
+      border-radius: 50%;
+    }
+
+    .question-step {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 18px;
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: #fff;
+      background: var(--ink);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .question-step i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    .question-title {
+      position: relative;
+      z-index: 1;
+      max-width: 80%;
+      min-height: 92px;
+      margin: 0 0 20px;
+      font-family: var(--display);
+      font-size: clamp(24px, 7.3vw, 34px);
+      line-height: 1.28;
+      letter-spacing: -.035em;
+    }
+
+    .bridge-flag {
+      display: none;
+      position: relative;
+      z-index: 1;
+      margin: -8px 0 15px;
+      color: var(--pink);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .bridge-flag.show { display: block; }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: grid;
+      grid-template-columns: 38px 1fr 18px;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 64px;
+      border: 2px solid rgba(23,21,34,.14);
+      border-radius: 18px;
+      padding: 11px 13px 11px 11px;
+      color: var(--ink);
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(23,21,34,.08);
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease, background .14s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(23,21,34,.1);
+    }
+
+    .option-btn.selected {
+      border-color: var(--ink);
+      background: var(--yellow);
+      box-shadow: 4px 5px 0 var(--pink);
+      transform: translate(-2px, -2px);
+    }
+
+    .option-letter {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--ink);
+      border-radius: 12px 12px 12px 4px;
+      background: #f1ede5;
+      font-family: var(--display);
+      font-size: 14px;
+    }
+
+    .selected .option-letter {
+      color: #fff;
+      background: var(--ink);
+    }
+
+    .option-text {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .option-check {
+      color: var(--pink);
+      font-size: 18px;
+      font-weight: 900;
+      opacity: 0;
+      transform: scale(.6);
+      transition: .14s ease;
+    }
+
+    .selected .option-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .quiz-tip {
+      margin: 17px 2px 0;
+      color: rgba(255,255,255,.47);
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    /* Analyze overlay */
+    .analyze {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      color: #fff;
+      background: rgba(8, 10, 24, .94);
+      backdrop-filter: blur(14px);
+    }
+
+    .analyze.show { display: grid; }
+
+    .analyze-card {
+      width: min(100%, 360px);
+      text-align: center;
+    }
+
+    .analyze-art {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 24px;
+    }
+
+    .analyze-art .ring {
+      position: absolute;
+      inset: 4px;
+      border: 2px dashed rgba(255,255,255,.25);
+      border-radius: 50%;
+      animation: spin 7s linear infinite;
+    }
+
+    .analyze-art .ring.r2 {
+      inset: 20px;
+      border-color: var(--yellow);
+      animation-direction: reverse;
+      animation-duration: 4.6s;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .analyze-face {
+      position: absolute;
+      inset: 42px;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--yellow);
+      box-shadow: 5px 5px 0 var(--pink);
+      font-family: var(--display);
+      font-size: 43px;
+      font-weight: 900;
+    }
+
+    .analyze h2 {
+      margin: 0 0 10px;
+      font-family: var(--display);
+      font-size: 28px;
+    }
+
+    .analyze p {
+      margin: 0;
+      color: rgba(255,255,255,.6);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* Result */
+    .result-wrap {
+      padding: 8px 18px 42px;
+      color: #fff;
+    }
+
+    .result-heading {
+      margin: 8px 2px 16px;
+    }
+
+    .result-heading .eyebrow {
+      color: var(--lime);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .result-heading h1 {
+      margin: 7px 0 6px;
+      font-family: var(--display);
+      font-size: 31px;
+      line-height: 1.1;
+      letter-spacing: -.035em;
+    }
+
+    .result-heading p {
+      margin: 0;
+      color: rgba(255,255,255,.58);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .poster-wrap {
+      position: relative;
+      padding: 8px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.035));
+      box-shadow: 0 30px 90px rgba(0,0,0,.44);
+    }
+
+    .poster {
+      position: relative;
+      container-type: inline-size;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border: .55cqw solid var(--ink);
+      border-radius: 27px;
+      padding: 4.5cqw;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 89% 4%, var(--p1) 0 13cqw, transparent 13.2cqw),
+        radial-gradient(circle at 2% 88%, var(--p2) 0 11cqw, transparent 11.2cqw),
+        #0b0d1c;
+      isolation: isolate;
+      cursor: zoom-in;
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .16;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 10px 10px;
+    }
+
+    .poster-paper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      border: .55cqw solid var(--ink);
+      border-radius: 4.2cqw;
+      padding: 4.2cqw 4.5cqw 3.4cqw;
+      background: var(--soft);
+      box-shadow: 1.6cqw 1.8cqw 0 var(--p1);
+    }
+
+    .poster-paper::after {
+      content: "";
+      position: absolute;
+      right: -9cqw;
+      top: 27cqw;
+      width: 25cqw;
+      height: 25cqw;
+      border: 1.7cqw solid var(--p1);
+      border-radius: 50%;
+      opacity: .13;
+      pointer-events: none;
+    }
+
+    .poster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.2cqw;
+      font-family: var(--mono);
+      font-size: 2.15cqw;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .poster-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.3cqw;
+    }
+
+    .poster-logo i {
+      width: 3.2cqw;
+      height: 3.2cqw;
+      border: .45cqw solid var(--ink);
+      border-radius: 1cqw 1cqw 1cqw .3cqw;
+      background: var(--p2);
+      transform: rotate(-6deg);
+    }
+
+    .poster-index {
+      border: .45cqw solid var(--ink);
+      border-radius: 999px;
+      padding: .7cqw 1.8cqw;
+      background: var(--p2);
+    }
+
+    .poster-qr-top {
+      display: block;
+      width: 7.4cqw;
+      height: 7.4cqw;
+      border: .38cqw solid var(--ink);
+      border-radius: 1.15cqw;
+      background: #fff;
+      object-fit: cover;
+    }
+
+    .poster-hero {
+      display: grid;
+      grid-template-columns: 43% 57%;
+      align-items: center;
+      min-height: 25.5cqw;
+    }
+
+    .poster-art {
+      position: relative;
+      width: 40cqw;
+      height: 31cqw;
+      transform: rotate(-2deg);
+    }
+
+    .poster-art::before {
+      content: "";
+      position: absolute;
+      inset: 2cqw 1.5cqw 0 0;
+      border: .7cqw solid var(--ink);
+      border-radius: 50% 45% 48% 42%;
+      background: var(--p1);
+      transform: rotate(5deg);
+    }
+
+    .poster-art svg {
+      position: absolute;
+      inset: -2cqw -2.5cqw auto auto;
+      width: 42cqw;
+      height: 35cqw;
+      overflow: visible;
+    }
+
+    .poster-title {
+      position: relative;
+      z-index: 2;
+      padding-left: 1cqw;
+    }
+
+    .poster-family {
+      display: inline-block;
+      margin-bottom: 1.2cqw;
+      border: .42cqw solid var(--ink);
+      border-radius: 999px;
+      padding: .7cqw 1.7cqw;
+      background: var(--lime);
+      font-size: 2.35cqw;
+      font-weight: 900;
+      transform: rotate(-1.5deg);
+    }
+
+    .poster-name {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 9.2cqw;
+      font-weight: 950;
+      line-height: .96;
+      letter-spacing: -.07em;
+      text-wrap: balance;
+    }
+
+    .poster-tagline {
+      margin: 1cqw 0 1.15cqw;
+      color: var(--p3);
+      font-size: 2.8cqw;
+      font-weight: 900;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    .poster-quote {
+      margin: .4cqw 0 0;
+      border-left: 1cqw solid var(--p1);
+      padding-left: 2.3cqw;
+      font-size: 2.8cqw;
+      font-weight: 800;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .poster-story-stack {
+      display: grid;
+      gap: .75cqw;
+      margin-top: 12.5cqw;
+    }
+
+    .poster-contrast {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 8.4cqw;
+      overflow: hidden;
+      border: .4cqw solid var(--ink);
+      border-radius: 1.45cqw;
+      background: rgba(255,255,255,.78);
+      box-shadow: .4cqw .45cqw 0 var(--ink);
+    }
+
+    .contrast-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: .2cqw;
+      min-width: 0;
+      padding: .62cqw .85cqw .68cqw;
+    }
+
+    .contrast-side:last-child {
+      border-left: .35cqw solid var(--ink);
+      background: var(--p2);
+    }
+
+    .contrast-side span {
+      align-self: flex-start;
+      border-radius: 999px;
+      padding: .2cqw .75cqw;
+      color: #fff;
+      background: var(--p1);
+      font-size: 1.15cqw;
+      font-weight: 900;
+    }
+
+    .contrast-side:last-child span {
+      color: #fff;
+      background: var(--ink);
+    }
+
+    .contrast-side p {
+      margin: 0;
+      font-size: 1.62cqw;
+      font-weight: 800;
+      line-height: 1.38;
+      text-wrap: balance;
+    }
+
+    .poster-relations {
+      margin-top: .85cqw;
+      border: .42cqw solid var(--ink);
+      border-radius: 2cqw;
+      padding: .85cqw 1.15cqw .65cqw;
+      background: rgba(255,255,255,.82);
+      box-shadow: .6cqw .65cqw 0 var(--ink);
+    }
+
+    .relation-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.4cqw;
+      margin-bottom: .35cqw;
+    }
+
+    .relation-head span {
+      font-size: 1.75cqw;
+      font-weight: 950;
+    }
+
+    .relation-head b {
+      border-radius: 999px;
+      padding: .35cqw 1.05cqw;
+      color: #fff;
+      background: var(--p3);
+      font-family: var(--mono);
+      font-size: 1.2cqw;
+      white-space: nowrap;
+    }
+
+    .relation-mini {
+      display: grid;
+      grid-template-columns: 10.5cqw 1fr;
+      align-items: center;
+      gap: 1cqw;
+      padding: .58cqw 0;
+      border-top: .28cqw dashed rgba(23,21,34,.28);
+    }
+
+    .relation-mini em {
+      border-radius: 1cqw;
+      padding: .55cqw .25cqw;
+      color: #fff;
+      background: var(--ink);
+      font-size: 1.35cqw;
+      font-style: normal;
+      font-weight: 900;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .relation-mini p {
+      margin: 0;
+      font-size: 1.58cqw;
+      font-weight: 780;
+      line-height: 1.34;
+    }
+
+    .relation-mini.quote-row {
+      margin-top: .25cqw;
+      border: .3cqw solid var(--ink);
+      border-radius: 1.3cqw;
+      padding: .72cqw .8cqw;
+      background: color-mix(in srgb, var(--p2) 18%, #fff0f5);
+    }
+
+    .relation-mini.quote-row p {
+      color: var(--p3);
+      font-size: 1.78cqw;
+      font-weight: 900;
+      line-height: 1.34;
+    }
+
+
+    .poster-dims {
+      display: grid;
+      gap: 1.35cqw;
+      margin-top: 2.8cqw;
+    }
+
+    .poster-vmap {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .75cqw;
+      margin-top: 1.6cqw;
+    }
+
+    .vmap-col {
+      overflow: hidden;
+      border: .38cqw solid var(--ink);
+      border-radius: 1.8cqw;
+      background: rgba(255,255,255,.74);
+    }
+
+    .vmap-head {
+      padding: .8cqw .3cqw .72cqw;
+      color: #fff;
+      background: var(--ink);
+      font-size: 1.72cqw;
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .vmap-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 4.7cqw;
+      margin: .5cqw;
+      border: .25cqw solid rgba(23,21,34,.18);
+      border-radius: 1.2cqw;
+      padding: 0 .65cqw 0 1cqw;
+      background: #fff;
+    }
+
+    .vmap-cell span {
+      font-size: 1.78cqw;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .vmap-cell b {
+      display: grid;
+      place-items: center;
+      width: 2.75cqw;
+      height: 2.75cqw;
+      border: .28cqw solid var(--ink);
+      border-radius: .75cqw;
+      font-family: var(--mono);
+      font-size: 1.65cqw;
+      line-height: 1;
+    }
+
+    .vmap-cell[data-level="0"] b { background: #e5e1dc; }
+    .vmap-cell[data-level="1"] b { background: var(--yellow); }
+    .vmap-cell[data-level="2"] b { color: #fff; background: var(--p1); }
+
+    .poster-analysis {
+      margin-top: 1.8cqw;
+      border: .45cqw solid var(--ink);
+      border-radius: 2.1cqw;
+      padding: 1.65cqw 1.9cqw 1.7cqw;
+      background: rgba(255,255,255,.78);
+      box-shadow: .65cqw .65cqw 0 var(--ink);
+    }
+
+    .analysis-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5cqw;
+      margin-bottom: 1.1cqw;
+    }
+
+    .analysis-top span {
+      font-size: 2.15cqw;
+      font-weight: 900;
+    }
+
+    .analysis-top strong {
+      color: var(--p3);
+      font-family: var(--display);
+      font-size: 4.2cqw;
+      line-height: 1;
+    }
+
+    .analysis-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .7cqw;
+      margin-bottom: 1.25cqw;
+    }
+
+    .analysis-metric {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: .55cqw;
+      border-radius: 1.25cqw;
+      padding: .75cqw .3cqw;
+      background: rgba(23,21,34,.07);
+      white-space: nowrap;
+    }
+
+    .analysis-metric b {
+      font-family: var(--display);
+      font-size: 2.9cqw;
+      line-height: 1;
+    }
+
+    .analysis-metric span {
+      color: rgba(23,21,34,.62);
+      font-size: 1.62cqw;
+      font-weight: 850;
+    }
+
+    .analysis-copy {
+      margin: 0;
+      font-size: 2.1cqw;
+      font-weight: 750;
+      line-height: 1.45;
+    }
+
+    .analysis-copy + .analysis-copy {
+      margin-top: .65cqw;
+    }
+
+    .analysis-copy b {
+      margin-right: .65cqw;
+      color: var(--p3);
+      font-weight: 950;
+    }
+
+    .poster-dim-row {
+      display: grid;
+      grid-template-columns: 14.5cqw repeat(3, 1fr);
+      align-items: stretch;
+      gap: 1.2cqw;
+    }
+
+    .dim-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: .38cqw solid var(--ink);
+      border-radius: 1.6cqw;
+      background: var(--ink);
+      color: #fff;
+      font-size: 2.15cqw;
+      font-weight: 900;
+    }
+
+    .dim-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 0;
+      border: .36cqw solid rgba(23,21,34,.25);
+      border-radius: 1.5cqw;
+      padding: .85cqw 1.1cqw .85cqw 1.4cqw;
+      background: rgba(255,255,255,.7);
+    }
+
+    .dim-cell span {
+      overflow: hidden;
+      font-size: 1.85cqw;
+      font-weight: 800;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .dim-cell b {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 3.2cqw;
+      height: 3.2cqw;
+      border: .32cqw solid var(--ink);
+      border-radius: .9cqw;
+      font-family: var(--mono);
+      font-size: 1.9cqw;
+      line-height: 1;
+    }
+
+    .dim-cell[data-level="0"] b { background: #e5e1dc; }
+    .dim-cell[data-level="1"] b { background: var(--yellow); }
+    .dim-cell[data-level="2"] b { color: #fff; background: var(--p1); }
+
+    .poster-match {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 2.7cqw;
+      border-top: .38cqw dashed rgba(23,21,34,.35);
+      padding-top: 2cqw;
+    }
+
+    .match-label {
+      color: var(--muted);
+      font-size: 2.15cqw;
+      font-weight: 800;
+    }
+
+    .match-value {
+      display: flex;
+      align-items: baseline;
+      gap: 1cqw;
+    }
+
+    .match-value strong {
+      font-family: var(--display);
+      font-size: 5.4cqw;
+      line-height: 1;
+    }
+
+    .match-value span {
+      font-family: var(--mono);
+      font-size: 1.9cqw;
+      font-weight: 800;
+    }
+
+    .poster-prompt {
+      margin-top: 1.2cqw;
+      border: .45cqw solid var(--ink);
+      border-radius: 1.6cqw;
+      padding: 1.35cqw 1.7cqw;
+      background: var(--p2);
+      box-shadow: .55cqw .6cqw 0 var(--ink);
+      font-size: 2.15cqw;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .poster-prompt span {
+      display: inline-block;
+      margin-right: 1cqw;
+      border-radius: 999px;
+      padding: .15cqw 1.3cqw;
+      color: #fff;
+      background: var(--ink);
+      font-family: var(--mono);
+      font-size: 1.45cqw;
+    }
+
+    .poster-footer {
+      position: relative;
+      display: flex;
+      flex: 1;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 5.2cqw;
+      padding: .8cqw 0 .1cqw;
+    }
+
+    .poster-disclaimer {
+      margin: 0;
+      color: rgba(23,21,34,.58);
+      font-size: 1.55cqw;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .poster-qr-corner {
+      position: absolute;
+      right: .1cqw;
+      bottom: 0;
+      display: block;
+      width: 7.4cqw;
+      height: 7.4cqw;
+      border: .35cqw solid var(--ink);
+      border-radius: 1.15cqw;
+      background: #fff;
+      object-fit: cover;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-row .secondary-btn {
+      min-width: 0;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+
+    .result-card-panel {
+      margin-top: 18px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255,255,255,.055);
+    }
+
+    .result-card-panel h2 {
+      margin: 0 0 5px;
+      font-family: var(--display);
+      font-size: 19px;
+    }
+
+    .result-card-panel > p {
+      margin: 0 0 15px;
+      color: rgba(255,255,255,.52);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .result-analysis-head .eyebrow {
+      color: var(--lime);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .result-analysis-head h2 {
+      margin: 6px 0 7px;
+      font-size: 23px;
+      line-height: 1.18;
+    }
+
+    .result-analysis-head p {
+      margin: 0 0 17px;
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .module-board {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .module-board-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 1px;
+    }
+
+    .module-board-head h3 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 15px;
+    }
+
+    .module-board-head span {
+      color: rgba(255,255,255,.43);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .module-row {
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 17px;
+      padding: 12px 13px 10px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .module-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .module-row-top b {
+      font-size: 12px;
+    }
+
+    .module-row-top span {
+      border-radius: 999px;
+      padding: 4px 8px;
+      color: #171522;
+      background: var(--yellow);
+      font-size: 9px;
+      font-weight: 900;
+    }
+
+    .scale-track {
+      position: relative;
+      height: 13px;
+      border-radius: 999px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.16), rgba(255,216,77,.3), var(--pink));
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.28);
+    }
+
+    .scale-track::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      left: 50%;
+      width: 1px;
+      background: rgba(255,255,255,.35);
+    }
+
+    .scale-knob {
+      position: absolute;
+      top: 50%;
+      left: clamp(7%, calc(var(--pos) * 1%), 93%);
+      width: 19px;
+      height: 19px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(255,255,255,.22);
+      transform: translate(-50%, -50%);
+    }
+
+    .scale-poles {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 7px;
+      color: rgba(255,255,255,.48);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .scale-poles span:last-child {
+      text-align: right;
+    }
+
+    .story-deck {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .plot-card {
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 13px 12px 14px;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 4px 5px 0 var(--pc1, var(--pink));
+    }
+
+    .plot-card.wide {
+      grid-column: 1 / -1;
+      background: color-mix(in srgb, var(--pc2, #ffd84d) 20%, var(--paper));
+    }
+
+    .plot-card::before {
+      content: "";
+      position: absolute;
+      right: -18px;
+      top: -22px;
+      width: 68px;
+      height: 68px;
+      border: 10px solid var(--pc2, var(--yellow));
+      border-radius: 50%;
+      opacity: .7;
+    }
+
+    .plot-kicker {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 4px 7px;
+      color: #fff;
+      background: var(--ink);
+      font-family: var(--mono);
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: .06em;
+    }
+
+    .plot-title {
+      position: relative;
+      z-index: 1;
+      margin: 8px 0 11px;
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: 1.15;
+    }
+
+    .plot-line {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 45px 1fr;
+      align-items: start;
+      gap: 7px;
+    }
+
+    .plot-line + .plot-line {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(23,21,34,.25);
+    }
+
+    .plot-line em {
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      padding: 4px 3px;
+      color: #fff;
+      background: var(--pc1, var(--pink));
+      font-size: 9px;
+      font-style: normal;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .plot-line:last-child em {
+      color: var(--ink);
+      background: var(--pc2, var(--yellow));
+    }
+
+    .plot-line p {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 750;
+      line-height: 1.58;
+    }
+
+    .relation-row {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      align-items: start;
+      gap: 9px;
+    }
+
+    .relation-row + .relation-row {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(23,21,34,.24);
+    }
+
+    .relation-row b {
+      border-radius: 8px;
+      padding: 5px 4px;
+      color: #fff;
+      background: var(--ink);
+      font-size: 9px;
+      text-align: center;
+    }
+
+    .relation-row p {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 750;
+      line-height: 1.58;
+    }
+
+    .relation-row.quote-row p {
+      color: #9e2859;
+      font-weight: 900;
+    }
+
+    .match-details {
+      margin-top: 15px;
+      border: 1px dashed rgba(255,255,255,.18);
+      border-radius: 16px;
+      padding: 11px 13px;
+      background: rgba(255,255,255,.035);
+    }
+
+    .match-details summary {
+      color: rgba(255,255,255,.74);
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .match-details p {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.55);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .ranking {
+      display: grid;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .rank-item {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .rank-item .rank-no {
+      color: rgba(255,255,255,.4);
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .rank-item .rank-name {
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,.08);
+    }
+
+    .rank-item .rank-name::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--rank);
+      background: linear-gradient(90deg, rgba(255,216,77,.38), rgba(255,63,143,.28));
+    }
+
+    .rank-item .rank-name span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .rank-item strong {
+      color: var(--yellow);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .deep-analysis {
+      display: grid;
+      gap: 10px;
+      margin: 2px 0 16px;
+      border: 1px solid rgba(255,216,77,.22);
+      border-radius: 18px;
+      padding: 13px;
+      background: rgba(255,216,77,.055);
+    }
+
+    .analysis-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .analysis-stat {
+      border-radius: 13px;
+      padding: 9px 5px;
+      background: rgba(255,255,255,.065);
+      text-align: center;
+    }
+
+    .analysis-stat strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--yellow);
+      font-family: var(--display);
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .analysis-stat span {
+      color: rgba(255,255,255,.52);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .analysis-statement {
+      margin: 0;
+      color: rgba(255,255,255,.78);
+      font-size: 11px;
+      line-height: 1.68;
+    }
+
+    .analysis-statement b {
+      margin-right: 5px;
+      color: var(--yellow);
+      font-weight: 900;
+    }
+
+    .vector-code {
+      overflow: auto;
+      margin-bottom: 16px;
+      border: 1px dashed rgba(255,255,255,.18);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .09em;
+      white-space: nowrap;
+    }
+
+    .full-dims {
+      display: grid;
+      gap: 12px;
+    }
+
+    .full-dim-group {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 11px;
+    }
+
+    .full-dim-group h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 9px;
+      font-size: 12px;
+    }
+
+    .full-dim-group h3 small {
+      color: rgba(255,255,255,.44);
+      font-family: var(--mono);
+      font-size: 9px;
+    }
+
+    .full-dim-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 0;
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+    }
+
+    .delta-chip {
+      min-width: 49px;
+      border-radius: 999px;
+      padding: 3px 6px;
+      color: rgba(255,255,255,.58);
+      background: rgba(255,255,255,.08);
+      font-size: 8px;
+      font-style: normal;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .delta-chip.same {
+      color: #dffbb0;
+      background: rgba(201,243,107,.13);
+    }
+
+    .delta-chip.diff {
+      color: #ffd3e4;
+      background: rgba(255,63,143,.16);
+    }
+
+    .level-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .level-dots i {
+      width: 22px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+    }
+
+    .level-dots i.on {
+      background: var(--yellow);
+      box-shadow: 0 0 12px rgba(255,216,77,.24);
+    }
+
+    .method-note {
+      margin: 16px 0 0;
+      color: rgba(255,255,255,.44);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    /* Modals */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 10px 0;
+      background: rgba(4,6,16,.82);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(100%, 590px);
+      max-height: 92vh;
+      overflow: auto;
+      border: 1px solid rgba(255,255,255,.16);
+      border-bottom: 0;
+      border-radius: 28px 28px 0 0;
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      color: #fff;
+      background: #111426;
+      box-shadow: 0 -30px 80px rgba(0,0,0,.45);
+      animation: sheetIn .25s ease both;
+    }
+
+    @keyframes sheetIn {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 22px;
+    }
+
+    .close-btn {
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(255,255,255,.07);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .identity-tile {
+      position: relative;
+      min-height: 188px;
+      overflow: hidden;
+      border: 1.5px solid var(--ink);
+      border-radius: 20px;
+      padding: 12px;
+      color: var(--ink);
+      background: var(--soft);
+      box-shadow: 4px 5px 0 var(--p1);
+    }
+
+    .identity-tile.fallback {
+      grid-column: 1 / -1;
+      min-height: 158px;
+    }
+
+    .identity-tile .tile-no {
+      position: relative;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .identity-tile .tile-art {
+      position: absolute;
+      right: -18px;
+      top: 4px;
+      width: 126px;
+      height: 110px;
+      transform: rotate(4deg);
+    }
+
+    .identity-tile .tile-art svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .identity-tile h3 {
+      position: relative;
+      z-index: 2;
+      max-width: 72%;
+      margin: 99px 0 4px;
+      font-family: var(--display);
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
+    .identity-tile.fallback h3 {
+      margin-top: 68px;
+    }
+
+    .identity-tile p {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      color: rgba(23,21,34,.64);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .poster-modal-card {
+      text-align: center;
+    }
+
+    .generated-poster-img {
+      display: block;
+      width: min(100%, 420px);
+      height: auto;
+      margin: 0 auto 15px;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.48);
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+
+    .poster-modal-actions {
+      display: grid;
+      gap: 9px;
+      width: min(100%, 420px);
+      margin: 0 auto;
+    }
+
+    .download-link {
+      text-decoration: none;
+    }
+
+    .save-hint {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.55);
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .method-list {
+      display: grid;
+      gap: 11px;
+    }
+
+    .method-item {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 17px;
+      padding: 13px 14px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .method-item strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--yellow);
+      font-size: 12px;
+    }
+
+    .method-item p {
+      margin: 0;
+      color: rgba(255,255,255,.62);
+      font-size: 11px;
+      line-height: 1.68;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 150;
+      max-width: calc(100% - 34px);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 999px;
+      padding: 11px 16px;
+      color: #fff;
+      background: rgba(17,20,38,.96);
+      box-shadow: 0 14px 40px rgba(0,0,0,.38);
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px);
+      transition: .22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 390px) {
+      .hero { padding-left: 15px; padding-right: 15px; }
+      .hero-stage { height: 250px; }
+      .question-card { padding-left: 15px; padding-right: 15px; }
+      .option-btn { grid-template-columns: 34px 1fr 14px; gap: 9px; }
+      .option-letter { width: 32px; height: 32px; }
+      .option-text { font-size: 13px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .identity-tile.fallback { grid-column: auto; }
+      .story-deck { grid-template-columns: 1fr; }
+      .plot-card.wide { grid-column: auto; }
+      .result-heading h1 { font-size: 26px; line-height: 1.16; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <button class="brand" type="button" data-action="home" aria-label="返回首页">
+        <span class="brand-mark">嘴</span>
+        <span class="brand-copy">
+          <strong>嘴硬观测局</strong>
+          <small>MOUTH HARD LAB · 1.0</small>
+        </span>
+      </button>
+      <button class="header-btn" id="openMethod" type="button">算法说明</button>
+    </header>
+
+    <main>
+      <section class="screen active" id="screen-landing" aria-labelledby="landingTitle">
+        <div class="hero">
+          <div class="hero-kicker"><i></i> 35 个反应瞬间 · 15 维偏向观测</div>
+          <h1 id="landingTitle">你是哪一种<br><span class="outline">嘴硬</span> <span class="marker">选手</span>？</h1>
+          <p class="hero-lead">不是给你贴一个“高冷”“难搞”或“太敏感”的标签。<br>是从你<strong>没回消息的那三秒、冲突后的半夜、说“随便”的那张嘴</strong>里，找出你处理在意和边界的方式。</p>
+
+          <div class="hero-stage" aria-label="嘴硬角色预览">
+            <div class="stage-orbit"></div>
+            <div class="hero-sticker s1" id="heroArt1"></div>
+            <div class="hero-sticker s2" id="heroArt2"></div>
+            <div class="hero-sticker s3" id="heroArt3"></div>
+            <span class="float-note n1">嘴替含量 100%</span>
+            <span class="float-note n2">测完就能截图</span>
+            <span class="float-note n3">不是心理诊断</span>
+          </div>
+
+          <div class="start-card">
+            <div class="resume-note" id="resumeNote">
+              <span id="resumeText">上次测到一半。</span>
+              <button type="button" id="resumeBtn">继续</button>
+            </div>
+            <div class="spec-row">
+              <div class="spec"><strong>35</strong><span>个关系瞬间</span></div>
+              <div class="spec"><strong>15</strong><span>个嘴硬维度</span></div>
+              <div class="spec"><strong>13</strong><span>种身份结果</span></div>
+            </div>
+            <button class="primary-btn" id="startBtn" type="button">开始嘴硬观测 <span aria-hidden="true">↗</span></button>
+            <p class="fine-print">约 3–5 分钟 · 凭第一反应选择 · 仅供娱乐和自我观察参考，不构成心理诊断或关系建议。</p>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="screen" id="screen-quiz" aria-labelledby="questionTitle">
+        <div class="quiz-wrap">
+          <div class="quiz-nav">
+            <button class="tiny-btn" id="quizBackBtn" type="button">← 上一题</button>
+            <span class="quiz-counter"><em id="quizCurrent">01</em> / 35</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="quizProgress"></div></div>
+          <article class="question-card">
+            <div class="question-step"><i></i><span id="questionStep">反应第 01 题</span></div>
+            <h1 class="question-title" id="questionTitle"></h1>
+            <div class="bridge-flag" id="bridgeFlag">这一题同时观察 3 个轴，不用想“标准答案”。</div>
+            <div class="options" id="optionList" role="group" aria-label="答案选项"></div>
+          </article>
+          <p class="quiz-tip">不要替自己挑一个更好看的答案。第一反应通常更像你。</p>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-result" aria-labelledby="resultTitle">
+        <div class="result-wrap">
+          <div class="result-heading">
+            <div class="eyebrow" id="resultEyebrow">OBSERVATION COMPLETE · 结果已锁定</div>
+            <h1 id="resultTitle">你的嘴硬身份，出炉了。</h1>
+            <p id="resultSubtitle">保存下面这张竖版卡，发给那个最该看懂你的人。</p>
+          </div>
+
+          <div class="poster-wrap">
+            <article class="poster" id="resultPoster" aria-label="嘴硬身份结果卡，点击放大" role="button" tabindex="0"></article>
+          </div>
+
+          <div class="action-stack">
+            <button class="primary-btn pink" id="savePosterBtn" type="button">生成可保存竖版卡</button>
+            <div class="action-row">
+              <button class="secondary-btn" id="copyShareBtn" type="button">复制发圈文案</button>
+              <button class="secondary-btn" id="retakeBtn" type="button">重新测一次</button>
+            </div>
+          </div>
+
+          <section class="result-card-panel" aria-labelledby="reportTitle">
+            <div class="result-analysis-head">
+              <span class="eyebrow">YOUR MOUTH-HARD PLOT</span>
+              <h2 id="reportTitle">你的嘴硬，藏在这 4 个反差里</h2>
+              <p id="reportIntro"></p>
+            </div>
+            <div class="module-board" id="moduleVisual"></div>
+            <div class="story-deck" id="storyDeck"></div>
+            <details class="match-details">
+              <summary>为什么是这个身份？</summary>
+              <p id="matchEvidence"></p>
+            </details>
+          </section>
+
+          <button class="secondary-btn" id="openGalleryFromResult" type="button" style="width:100%;margin-top:14px">查看其余嘴硬身份</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="analyze" id="analyzeOverlay" role="status" aria-live="polite">
+    <div class="analyze-card">
+      <div class="analyze-art">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="analyze-face">?</div>
+      </div>
+      <h2 id="analyzeTitle">正在比对你的 15 维嘴硬向量</h2>
+      <p id="analyzeCopy">先算距离，再看你离哪个身份最近。<br>不是抽签，也不是按题数硬拼。</p>
+    </div>
+  </div>
+
+  <div class="modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="galleryTitle">嘴硬身份图鉴 · 13 种</h2>
+        <button class="close-btn" type="button" data-close="galleryModal" aria-label="关闭">×</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="modal-card poster-modal-card">
+      <div class="modal-head">
+        <h2 id="posterModalTitle">你的结果卡</h2>
+        <button class="close-btn" type="button" data-close="posterModal" aria-label="关闭">×</button>
+      </div>
+      <img class="generated-poster-img" id="generatedPosterImg" alt="嘴硬身份竖版结果卡">
+      <div class="poster-modal-actions">
+        <a class="primary-btn download-link" id="downloadPosterLink" download="嘴硬观测局-结果卡.png">保存 PNG（1080×1440）</a>
+        <button class="secondary-btn" type="button" data-close="posterModal">返回结果</button>
+      </div>
+      <p class="save-hint">手机端也可以直接长按上面的图片保存到相册。</p>
+    </div>
+  </div>
+
+  <div class="modal" id="methodModal" role="dialog" aria-modal="true" aria-labelledby="methodTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="methodTitle">这套测试怎么算</h2>
+        <button class="close-btn" type="button" data-close="methodModal" aria-label="关闭">×</button>
+      </div>
+      <div class="method-list">
+        <div class="method-item">
+          <strong>35 题，不是 35 次拍脑袋</strong>
+          <p>前 30 题每题观察 1 个维度，每个维度出现 2 次；后 5 题是跨维情景题，每题同时观察 3 个维度。因此每个维度恰好得到 3 次观察，没有某道题选特定答案就触发隐藏身份的设计。</p>
+        </div>
+        <div class="method-item">
+          <strong>15 个维度 → L / M / H</strong>
+          <p>每个维度由 3 个选项分合计为 0–6 分：L 为 0–2，M 为 3–4，H 为 5–6。最终形成一串 15 位等级向量。</p>
+        </div>
+        <div class="method-item">
+          <strong>整体向量接近，而不是被两道题定义</strong>
+          <p>把用户向量与 12 个正常身份模板逐一计算曼哈顿距离。15 个维度每项最大差为 2，最大总距离为 30，所以相似度 =（1 − 距离 ÷ 30）× 100%。</p>
+        </div>
+        <div class="method-item">
+          <strong>60% 是门槛，低于门槛会进入第 13 隐藏款</strong>
+          <p>最高轮廓贴合度达到 60% 进入最接近的正常身份；低于 60% 不在 12 个身份里硬选，而是进入隐藏款“薛定谔派”。隐藏款不存在特殊选项触发。身份只用于娱乐化自我观察，不是心理类型标签。</p>
+        </div>
+        <div class="method-item">
+          <strong>关于页面中的数字</strong>
+          <p>结果页展示的是题目向量与身份模板的数学相似度，不是心理指数、诊断概率或临床结论；没有使用虚假销量、虚构稀缺比例或未经收集的真人占比。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "mouth-hard-lab-v1";
+      const TOTAL_QUESTIONS = 35;
+      const TOTAL_DIMENSIONS = 15;
+      const TOTAL_TEMPLATES = 12;
+      const MAX_DISTANCE = 30;
+      const MATCH_THRESHOLD = 60;
+      const LEVEL_CHAR = ["L", "M", "H"];
+      const LEVEL_NAME = ["低", "中", "高"];
+      const XHS_QR_DATA_URI = "data:image/webp;base64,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";
+
+      const dimensions = [
+        { id: "d1",  name: "冲突退场", short: "退场", group: 0 },
+        { id: "d2",  name: "亲密预警", short: "预警", group: 0 },
+        { id: "d3",  name: "失望预判", short: "预判", group: 0 },
+        { id: "d4",  name: "否认需求", short: "否认", group: 1 },
+        { id: "d5",  name: "逞强维护", short: "逞强", group: 1 },
+        { id: "d6",  name: "反话浓度", short: "反话", group: 1 },
+        { id: "d7",  name: "依赖需求", short: "依赖", group: 2 },
+        { id: "d8",  name: "心软速度", short: "心软", group: 2 },
+        { id: "d9",  name: "想念外露", short: "想念", group: 2 },
+        { id: "d10", name: "已读敏感", short: "已读", group: 3 },
+        { id: "d11", name: "暗示依赖", short: "暗示", group: 3 },
+        { id: "d12", name: "试探倾向", short: "试探", group: 3 },
+        { id: "d13", name: "破冰速度", short: "破冰", group: 4 },
+        { id: "d14", name: "给台阶力", short: "台阶", group: 4 },
+        { id: "d15", name: "认账速度", short: "认账", group: 4 }
+      ];
+
+      const groups = [
+        { name: "撤退雷达", short: "退", left: "留下来聊", right: "先退为敬" },
+        { name: "嘴硬外壳", short: "嘴", left: "直说软话", right: "硬壳护体" },
+        { name: "靠近反应", short: "心", left: "独处省电", right: "一靠近就软" },
+        { name: "信号捕捉", short: "感", left: "不读空气", right: "雷达全开" },
+        { name: "台阶机制", short: "台", left: "等对方先动", right: "主动递台阶" }
+      ];
+
+      const storyProfiles = {
+        1: {
+          surface: "事还没开始，退路先铺好了",
+          inside: "不是没想过冲，是怕认真了没台阶",
+          fightFirst: "先把手机扣过去：谁先说话谁是狗",
+          fightReal: "耳朵却一直竖着，等对方先来",
+          say: "“随便，都行。”",
+          mean: "“你先来找我，我就有台阶下。”",
+          pushAway: "不会接软话，只会一直催你表态的直球型",
+          bestMatch: "不催你，但会多问一句“真不想去吗”的人"
+        },
+        2: {
+          surface: "退路、返程线、Plan B 全都配齐",
+          inside: "不是不出发，是不敢把安全全押在别人身上",
+          fightFirst: "先算时间线、最坏后果和退路",
+          fightReal: "一边准备撤，一边等对方证明会留下",
+          say: "“你忙吧，我又没事。”",
+          mean: "“再确认一次，你是真的会来。”",
+          pushAway: "只画大饼、不让问细节的即兴派",
+          bestMatch: "计划说得清、变化会提前报备的人"
+        },
+        3: {
+          surface: "突然安静，像把温度调到最低",
+          inside: "不是没热度，是怕自己上头太快",
+          fightFirst: "先暂停，暂时离开聊天现场",
+          fightReal: "等心跳慢下来，又等一个不施压的入口",
+          say: "“算了，不用聊。”",
+          mean: "“让我缓一会儿，但别真的走。”",
+          pushAway: "追着立刻要答案，把沉默当冷暴力的人",
+          bestMatch: "愿意给时间，也会明确说“我还在”的人"
+        },
+        4: {
+          surface: "壳一竖，谁碰都横着来",
+          inside: "心比壳先软，只是不肯让人看见",
+          fightFirst: "嘴上继续硬，半步都不退",
+          fightReal: "一句真诚的软话，就快把壳敲红",
+          say: "“不用管我。”",
+          mean: "“再哄一句，我就下来了。”",
+          pushAway: "只讲道理，从来不肯先伸手的人",
+          bestMatch: "看得出嘴硬，也愿意轻轻敲两下壳的人"
+        },
+        5: {
+          surface: "句句带刺，反话张口就来",
+          inside: "每句反话里，都藏了让人靠近的暗门",
+          fightFirst: "“没事”“行啊”“随你”轮流上",
+          fightReal: "每个字都在等对方再追问一句",
+          say: "“你走吧。”",
+          mean: "“留下来，但我不会先承认。”",
+          pushAway: "只按字面理解，从不追问语气的人",
+          bestMatch: "听得懂弦外之音，也会把话翻译回来的人"
+        },
+        6: {
+          surface: "不先开口，像座冷静监控塔",
+          inside: "对方的在线状态，你其实读了很多遍",
+          fightFirst: "离线、慢回、假装完全不在意",
+          fightReal: "屏幕亮了又灭，还在等一个确定信号",
+          say: "“无所谓，你回不回都行。”",
+          mean: "“我都看见你在线十分钟了。”",
+          pushAway: "回消息全凭心情，从不给确定感的人",
+          bestMatch: "会主动报备，也愿意把话说明白的人"
+        },
+        7: {
+          surface: "把“随便”说得像真的没有偏好",
+          inside: "答案其实早就在心里勾好了",
+          fightFirst: "被问想法时只丢选择题，让别人自己猜",
+          fightReal: "等对方猜中潜台词，证明他真的在观察你",
+          say: "“都行，你们定。”",
+          mean: "“最好选到我心里那个。”",
+          pushAway: "只把选择题原样丢回来，从不观察你的人",
+          bestMatch: "会给你两三个选项，也看得懂反应的人"
+        },
+        8: {
+          surface: "蹲在门口说“不用管我”",
+          inside: "尾巴已经指向对方，只差有人蹲下来",
+          fightFirst: "不主动回去，但也没有真的走远",
+          fightReal: "在等一个发现自己没关门的人",
+          say: "“我没事，你忙吧。”",
+          mean: "“你再看我一眼，我就跟你回去。”",
+          pushAway: "把冷战当胜负，认定先哄的人就输了的人",
+          bestMatch: "会先靠近，不把让步当认输的人"
+        },
+        9: {
+          surface: "嘴上不低头，却偷偷把梯子焊起来",
+          inside: "想和好，又不想让台阶铺得太明显",
+          fightFirst: "先放一个小信号，看对方会不会接",
+          fightReal: "只要对方走半步，你就把梯子送过去",
+          say: "“我刚才语气也不好。”",
+          mean: "“差不多得了，再不来接就焊晚了。”",
+          pushAway: "看懂台阶还装不懂，只等你正式认输的人",
+          bestMatch: "看见暗示就会接，也肯主动走半步的人"
+        },
+        10: {
+          surface: "看着刀枪不入，态度硬得像壳",
+          inside: "其实一敲就开，只是很多人没敲对地方",
+          fightFirst: "先顶两句，把壳竖得很高",
+          fightReal: "一句真诚软话，就能让里面露出来",
+          say: "“随便你，不用解释。”",
+          mean: "“你再认真一点，我就真的不气了。”",
+          pushAway: "一碰冷脸就撤退，连第二下都不敲的人",
+          bestMatch: "会轻一点、认真敲两下，不急着下结论的人"
+        },
+        11: {
+          surface: "嘴硬是外壳，认账像按钮",
+          inside: "不是不认，只要不被逼到墙角就能按",
+          fightFirst: "先嘴硬一秒，确认现在够不够安全",
+          fightReal: "气氛一稳，你就会很快把“是我”按下去",
+          say: "“行，算我一点问题。”",
+          mean: "“别追着锤，给我半分钟我就认。”",
+          pushAway: "非得逼到墙角，认错后还不肯放过的人",
+          bestMatch: "会给台阶，也接得住你认账的人"
+        },
+        12: {
+          surface: "嘴硬说满格，身体已经在闪红灯",
+          inside: "不是不会主动，是等那个人发现你没电",
+          fightFirst: "不喊没电，硬说自己还能撑",
+          fightReal: "一被认真哄，电量马上恢复",
+          say: "“我没事，不用管我。”",
+          mean: "“来充一下，但先假装是你发现的。”",
+          pushAway: "只会说“早点休息”，却从不真的靠近的人",
+          bestMatch: "不用你开口，就带着耐心和行动来充电的人"
+        },
+        13: {
+          surface: "十二种都像一点，又都不完全像",
+          inside: "不是没有性格，是不想被模板草率装盒",
+          fightFirst: "有时想聊，有时想消失，自己也在刷新",
+          fightReal: "你要的不是标准答案，是允许今天和昨天不同",
+          say: "“我也不知道自己算哪种。”",
+          mean: "“别急着定性，先认识此刻的我。”",
+          pushAway: "第一次见面就急着给你贴标签的人",
+          bestMatch: "愿意边相处边更新答案，不拿标签代替了解的人"
+        }
+      };
+
+      const dimensionInsights = {
+        d1: {
+          brief: ["更愿意把冲突留在现场聊完", "会先降温，再决定怎么接话", "一冲突就先撤离战场"],
+          high: "更倾向先撤离战场",
+          low: "更愿意留在现场把话说完"
+        },
+        d2: {
+          brief: ["面对靠近会更松弛", "会一边心动，一边观察", "越靠近越早给自己留防线"],
+          high: "更早对亲密拉响预警",
+          low: "面对靠近更松弛"
+        },
+        d3: {
+          brief: ["不太提前脑补结局", "会担心，但等新信号再判断", "会自动预演最坏结局"],
+          high: "更容易预演最坏结局",
+          low: "更少提前脑补结局"
+        },
+        d4: {
+          brief: ["更能直接说“我需要你”", "会绕个弯表达需要", "更常把需要藏起来"],
+          high: "更常把需要藏起来",
+          low: "更能直接说出需要"
+        },
+        d5: {
+          brief: ["更能坦率承认脆弱", "面子上稳住、私下消化", "越难受越要守住场面"],
+          high: "更爱逞强守住场面",
+          low: "更能坦率承认脆弱"
+        },
+        d6: {
+          brief: ["表达更接近字面意思", "偶尔绕着说，等对方解码", "反话浓度很高"],
+          high: "反话更多",
+          low: "更接近字面表达"
+        },
+        d7: {
+          brief: ["独处更省电，依赖需求低", "想靠近，但不会表现得太明显", "需要被偏爱、被照顾"],
+          high: "更需要被偏爱和照顾",
+          low: "独处需求更强"
+        },
+        d8: {
+          brief: ["更坚持原则，不轻易软化", "感动但不会立刻翻篇", "心软速度很快"],
+          high: "更容易心软",
+          low: "更坚持原则、不轻易软化"
+        },
+        d9: {
+          brief: ["更习惯把想念藏起来", "用动态或梗暗示想念", "会直接说想念"],
+          high: "更愿意说想念",
+          low: "更习惯把想念藏起来"
+        },
+        d10: {
+          brief: ["对回复状态比较松弛", "会留意信号，但还能稳住", "很在意已读和回复变化"],
+          high: "更敏感于已读和回复变化",
+          low: "对回复状态更松弛"
+        },
+        d11: {
+          brief: ["更倾向直接说清需求", "给一点提示，再看对方能不能接", "很依赖暗示，希望对方自己懂"],
+          high: "更依赖暗示",
+          low: "更倾向直接说需求"
+        },
+        d12: {
+          brief: ["更倾向直接确认态度", "会先观察一两天", "常用冷淡或动态试探"],
+          high: "更常用试探",
+          low: "更倾向直接确认"
+        },
+        d13: {
+          brief: ["更常等对方先动", "缓一会儿，再递一个小信号", "会很快主动破冰"],
+          high: "破冰更快",
+          low: "更常等对方先动"
+        },
+        d14: {
+          brief: ["给台阶更隐晦或更慢", "会递台阶，但要看对方能不能接", "很会给明确台阶"],
+          high: "更会给明确台阶",
+          low: "给台阶更慢或更隐晦"
+        },
+        d15: {
+          brief: ["认账更慢，嘴更硬", "私下会认，嘴上慢一点", "认账速度很快"],
+          high: "认账更快",
+          low: "认账更慢、嘴更硬"
+        }
+      };
+
+      const identities = [
+        {
+          id: 1,
+          name: "退堂鼓手",
+          family: "先撤 · 自封",
+          tagline: "不是不想上，是先给退路敲好节奏。",
+          quote: "鼓一响你先撤，还顺手给自己封了个鼓手。不是不想上，是先把退路敲成节奏。",
+          sharePrompt: "发给那个每次都劝你冲，结果你先把退路铺好的人",
+          palette: { p1: "#ff7a3d", p2: "#ffd447", p3: "#d93d77", soft: "#fff1cf" },
+          template: [2,2,1,2,2,2,0,0,0,0,0,2,0,0,0]
+        },
+        {
+          id: 2,
+          name: "铁路工程师",
+          family: "先撤 · 认证",
+          tagline: "你不是逃，是在出发前先修好返程线。",
+          quote: "你擅长铺轨道，也擅长在对方到站前先规划返程线。退路不是逃，是你的基础设施。",
+          sharePrompt: "发给那个总问你“怎么又没开始”的人",
+          palette: { p1: "#4f6bff", p2: "#ffd447", p3: "#e2662f", soft: "#edf0ff" },
+          template: [2,2,2,1,2,0,0,1,0,2,1,2,0,1,0]
+        },
+        {
+          id: 3,
+          name: "冷凝师",
+          family: "先撤 · 轻量",
+          tagline: "先降温不是没热度，是怕热得太快。",
+          quote: "你先降温，不是没热度，是怕热得太快。冷是你的刹车片，踩下去时其实已经在加速。",
+          sharePrompt: "发给那个说你“怎么突然不说话了”的人",
+          palette: { p1: "#55c9ee", p2: "#ff6b8f", p3: "#5f54d9", soft: "#ebfbff" },
+          template: [2,2,1,2,2,0,0,0,0,2,1,0,1,0,0]
+        },
+        {
+          id: 4,
+          name: "螃蟹",
+          family: "先撤 · 心软",
+          tagline: "嘴是硬的，心是软的，熟了就红。",
+          quote: "嘴是硬的，心是软的，熟了就红。你退半步，不是不想靠近，是怕被看穿。",
+          sharePrompt: "发给那个只见过你嘴硬、没见过你红眼眶的人",
+          palette: { p1: "#ef4f64", p2: "#ffd166", p3: "#d82e59", soft: "#fff0d6" },
+          template: [2,2,2,2,2,2,1,2,1,2,2,1,1,1,1]
+        },
+        {
+          id: 5,
+          name: "反话翻译官",
+          family: "冷钓 · 自封",
+          tagline: "你自带反话词典，可惜对方没带。",
+          quote: "“没事”要翻成“有事”，“你走吧”要翻成“别走”。你自带词典，可惜对方没带。",
+          sharePrompt: "发给那个总把“没事”当真的直球选手",
+          palette: { p1: "#704fff", p2: "#c9f36b", p3: "#d93b82", soft: "#f0eaff" },
+          template: [1,0,1,2,2,2,0,0,0,0,2,0,2,2,1]
+        },
+        {
+          id: 6,
+          name: "已读哨兵",
+          family: "冷钓 · 认证",
+          tagline: "哨兵不撤退，但也绝不先开口。",
+          quote: "你守在已读界面，等对方多发一条信号。哨兵不撤退，但也不先开口。",
+          sharePrompt: "发给那个只回一个字，你却看了八遍的人",
+          palette: { p1: "#20b8a6", p2: "#ffb84d", p3: "#5364e8", soft: "#e7fff8" },
+          template: [1,2,2,2,1,1,0,1,1,2,2,2,1,0,0]
+        },
+        {
+          id: 7,
+          name: "盲盒点菜师",
+          family: "冷钓 · 轻量",
+          tagline: "嘴上随便，心里早把菜点好了。",
+          quote: "你说“随便”，像把选择权扔进盲盒，其实心里早把菜点好了，只是不想先暴露。",
+          sharePrompt: "发给那个每次都相信“随便”的人",
+          palette: { p1: "#ff5c9a", p2: "#65dfe7", p3: "#dc4c94", soft: "#fff0f6" },
+          template: [1,1,2,1,1,2,2,1,2,2,2,2,0,0,0]
+        },
+        {
+          id: 8,
+          name: "等哄猫",
+          family: "冷钓 · 心软",
+          tagline: "尾巴已经指过去，嘴上还说不用管。",
+          quote: "你蹲在门口说“不用管我”，尾巴却朝对方方向。哄一下就好，但你不会说。",
+          sharePrompt: "发给那个还没看懂你尾巴方向的人",
+          palette: { p1: "#ff9a86", p2: "#ff4d8d", p3: "#db4f78", soft: "#fff4e8" },
+          template: [1,2,1,2,2,0,2,2,2,2,2,1,0,1,0]
+        },
+        {
+          id: 9,
+          name: "焊梯师傅",
+          family: "台阶 · 自封",
+          tagline: "会递台阶，只是焊得比较慢。",
+          quote: "你会给台阶，但焊得慢。对方看懂暗示，梯子才通车；看不懂，你就站在上面等。",
+          sharePrompt: "发给那个总说“你先低头会死吗”的人",
+          palette: { p1: "#b7e54b", p2: "#ff7a3d", p3: "#4858c8", soft: "#f6ffd8" },
+          template: [1,1,2,2,2,1,1,1,1,2,1,1,2,2,1]
+        },
+        {
+          id: 10,
+          name: "薄壳核桃",
+          family: "台阶 · 认证",
+          tagline: "壳很薄，问题是别人不敢敲。",
+          quote: "你的嘴硬是薄壳，敲一下就开。问题是大多数人不敢敲，或敲一下没开就走了。",
+          sharePrompt: "发给那个以为你刀枪不入的人",
+          palette: { p1: "#b66f42", p2: "#ffb35c", p3: "#cc4e7a", soft: "#ffefd2" },
+          template: [1,2,1,2,2,0,1,2,2,0,0,0,1,1,2]
+        },
+        {
+          id: 11,
+          name: "认账开关",
+          family: "台阶 · 轻量",
+          tagline: "嘴硬是外壳，认账才是开关。",
+          quote: "嘴硬是外壳，认账是开关。你不让人猜太久，按一下就给台阶。",
+          sharePrompt: "发给那个不信你会认账的人",
+          palette: { p1: "#2f6bff", p2: "#55dce3", p3: "#2764d6", soft: "#e9f0ff" },
+          template: [0,0,2,0,0,0,0,0,2,0,0,0,2,2,2]
+        },
+        {
+          id: 12,
+          name: "充电猫",
+          family: "台阶 · 心软",
+          tagline: "嘴上说满格，其实等人来充。",
+          quote: "你嘴上说满格，实际没电，等对方来充。一哄就亮，但不会主动喊没电。",
+          sharePrompt: "发给那个一哄就把你充满的人",
+          palette: { p1: "#62d88b", p2: "#ffca4b", p3: "#d84c7d", soft: "#e9ffef" },
+          template: [0,1,2,2,0,1,2,2,2,1,1,1,2,2,2]
+        },
+        {
+          id: 13,
+          name: "薛定谔派",
+          family: "第 13 身份 · 隐藏款",
+          tagline: "十二种都像你一点，但都还差一点。",
+          quote: "不是你太难懂，是 12 个模板都只猜对了一半。先别急着把自己装进盒子——你现在的状态，本来就允许不确定。",
+          sharePrompt: "发给那个总说“你到底怎么了”的人",
+          palette: { p1: "#7352ff", p2: "#4edfe5", p3: "#dc4faa", soft: "#efebff" },
+          template: null,
+          isFallback: true
+        }
+      ];
+
+      const Q = (text, options, bridge = false) => ({ text, options, bridge });
+      const O = (text, effects) => ({ text, effects });
+
+      const questions = [
+        // 第 1 轮：15 个维度各 1 题
+        Q("吵架后你其实已经软了一半。接下来最像你的是？", [
+          O("先把聊天窗晾着，等对方先递话", { d1: 2 }),
+          O("找个无关话题绕回去", { d1: 1 }),
+          O("直接说“刚才那句我有点在意”", { d1: 0 })
+        ]),
+        Q("关系开始明显变近时，你心里会冒出什么？", [
+          O("越上头越提醒自己：别先交底", { d2: 2 }),
+          O("嘴上没事，心里偷偷加一道防线", { d2: 1 }),
+          O("靠近就靠近，不急着预设结局", { d2: 0 })
+        ]),
+        Q("计划突然可能变化时，你的脑内小剧场通常演到哪？", [
+          O("已经自动预演了最坏版本", { d3: 2 }),
+          O("会担心，但等新消息再判断", { d3: 1 }),
+          O("变就变，到时候再说", { d3: 0 })
+        ]),
+        Q("你其实希望对方留下，但话到嘴边更可能变成？", [
+          O("“不用管我，你忙你的。”", { d4: 2 }),
+          O("“你方便的话，陪我一会儿？”", { d4: 1 }),
+          O("“我今天想让你陪我。”", { d4: 0 })
+        ]),
+        Q("被人一眼看出“你其实很在意”时，你会？", [
+          O("第一反应嘴硬：“我没有。”", { d5: 2 }),
+          O("笑一下岔开，不承认也不否认", { d5: 1 }),
+          O("被懂到有点鼻酸，但会承认", { d5: 0 })
+        ]),
+        Q("你生气时那句“没事”，通常是什么意思？", [
+          O("很有事，最好现在就看懂", { d6: 2 }),
+          O("看对方懂不懂暗示", { d6: 1 }),
+          O("说什么就是什么，真的没事", { d6: 0 })
+        ]),
+        Q("一个完全没人约的周末，对你来说更像？", [
+          O("一个人最省电，谁也别来打扰", { d7: 0 }),
+          O("自在，但太冷清时又会有点空", { d7: 1 }),
+          O("希望有人惦记我、约我出去", { d7: 2 })
+        ]),
+        Q("对方认真来哄你以后，你通常多久会软？", [
+          O("一下就软，前面的气能忘掉一半", { d8: 2 }),
+          O("感动归感动，还要再看一会儿表现", { d8: 1 }),
+          O("没哄到点上就是没哄好", { d8: 0 })
+        ]),
+        Q("突然很想见一个人时，你最可能做什么？", [
+          O("不主动提，最多翻翻聊天记录", { d9: 0 }),
+          O("发句“好无聊”，等对方来接", { d9: 1 }),
+          O("直接问：“什么时候见？”", { d9: 2 })
+        ]),
+        Q("看到对方显示活跃，却一直没回你。你会？", [
+          O("不太盯这些，忙完自然会回", { d10: 0 }),
+          O("点进去看一眼，怕自己多心", { d10: 1 }),
+          O("反复确认在线和已读状态", { d10: 2 })
+        ]),
+        Q("你想被安慰，但又想让对方“自己发现”。你会？", [
+          O("不猜，直接说“我需要你哄一下”", { d11: 0 }),
+          O("把情绪写一半，等对方追问", { d11: 1 }),
+          O("发歌、发表情包，盼对方自己懂", { d11: 2 })
+        ]),
+        Q("关系让你不安时，你最可能怎么确认对方的态度？", [
+          O("直接问“你现在怎么想？”", { d12: 0 }),
+          O("先观察一两天，看对方表现", { d12: 1 }),
+          O("故意冷一点，或发条动态等他来", { d12: 2 })
+        ]),
+        Q("冷战结束后的第一下破冰，通常是谁先动？", [
+          O("等对方，对方不找我就不动", { d13: 0 }),
+          O("缓一会儿，找机会递个小信号", { d13: 1 }),
+          O("很快主动开口，哪怕只说一句", { d13: 2 })
+        ]),
+        Q("对方笨拙地来道歉了。你会怎么给台阶？", [
+          O("心里想给，嘴上完全看不出来", { d14: 0 }),
+          O("会给一点暗示，能不能接看对方", { d14: 1 }),
+          O("明确告诉对方：“这话我收到了。”", { d14: 2 })
+        ]),
+        Q("有人第一次说你“嘴硬”，你的第一反应是？", [
+          O("先反驳：哪有，别乱说", { d15: 0 }),
+          O("嘴上说随便，心里悄悄记一笔", { d15: 1 }),
+          O("快速认领：“行，这说的是我。”", { d15: 2 })
+        ]),
+
+        // 第 2 轮：每维度的强化题
+        Q("对方说“我们谈谈”时，你最先想的是？", [
+          O("先回“晚点说”，给自己做点心理建设", { d1: 1 }),
+          O("直接问清楚：“现在就聊。”", { d1: 0 }),
+          O("脑子先拉警报，想先消失一下", { d1: 2 })
+        ]),
+        Q("有人明显对你比普通朋友更特别。你会？", [
+          O("先怀疑这份好能维持多久", { d2: 2 }),
+          O("开心归开心，但仍会观察", { d2: 1 }),
+          O("接受偏爱，也自然回应", { d2: 0 })
+        ]),
+        Q("对方一阵子没回消息，你脑内最可能出现哪句？", [
+          O("“忙就忙吧，不太脑补。”", { d3: 0 }),
+          O("“会不会是在忙，还是会厌倦？”", { d3: 1 }),
+          O("“完了，他已经对我没兴趣了。”", { d3: 2 })
+        ]),
+        Q("当你真的需要一个人时，你更难说出口的是？", [
+          O("“你陪陪我。”", { d4: 0 }),
+          O("“今天有点累。”", { d4: 1 }),
+          O("“我需要你。”", { d4: 2 })
+        ]),
+        Q("你受了委屈，却有人还在误解你。你更会？", [
+          O("越大声越要把场面赢回来", { d5: 2 }),
+          O("面上稳住，回自己消化", { d5: 1 }),
+          O("直接告诉对方：“我委屈了。”", { d5: 0 })
+        ]),
+        Q("对方问“想我了吗”，你明明想了。你会回？", [
+          O("“想了，还挺想。”", { d6: 0 }),
+          O("“你猜。”", { d6: 1 }),
+          O("“才没有。”——但回得飞快", { d6: 2 })
+        ]),
+        Q("有人很宠你时，你内心最真实的状态更像？", [
+          O("有点不自在，想马上把人情还回去", { d7: 0 }),
+          O("开心，但会担心自己习惯", { d7: 1 }),
+          O("表面淡定，内心已经申请常驻", { d7: 2 })
+        ]),
+        Q("对方送了一个不贵、但很对你的小心思。你会？", [
+          O("一下就软，前面的气忘一半", { d8: 2 }),
+          O("会感动，但事情还没完全翻篇", { d8: 1 }),
+          O("感动归感动，原则不变", { d8: 0 })
+        ]),
+        Q("你其实很想知道对方最近在干嘛，但你会？", [
+          O("等着，对方没主动说我就不问", { d9: 0 }),
+          O("发个奇怪梗或动态，引对方来问", { d9: 1 }),
+          O("直接问：“最近怎么都没你的消息？”", { d9: 2 })
+        ]),
+        Q("收到一条不太好回的消息，你通常会？", [
+          O("看到就按第一反应回", { d10: 0 }),
+          O("读几遍，斟酌一下语气", { d10: 1 }),
+          O("盯很久，连标点都开始分析", { d10: 2 })
+        ]),
+        Q("你希望对方更懂你一点。最可能采取的方式是？", [
+          O("不懂就直接讲明白", { d11: 0 }),
+          O("给一点提示，看对方能不能接", { d11: 1 }),
+          O("不说但疯狂上细节，期待对方会读心", { d11: 2 })
+        ]),
+        Q("对方刚才的回应让你有点不舒服，你会？", [
+          O("直接说：“刚才那样我不舒服。”", { d12: 0 }),
+          O("先沉默一下，看对方会不会补救", { d12: 1 }),
+          O("回得更慢、更短，看对方察觉没", { d12: 2 })
+        ]),
+        Q("对话气氛突然尴尬下来，你通常？", [
+          O("等对方先开口", { d13: 0 }),
+          O("发个表情包试试温度", { d13: 1 }),
+          O("直接开个新话题", { d13: 2 })
+        ]),
+        Q("对方来示好但你还没完全消气，你更会？", [
+          O("心里想接住，表面还看不出台阶在哪", { d14: 0 }),
+          O("给一个台阶，但要再确认一下", { d14: 1 }),
+          O("把话接住，不让对方继续难堪", { d14: 2 })
+        ]),
+        Q("结果说中了你“其实很在意”，你会？", [
+          O("嘴硬到底：“没这回事。”", { d15: 0 }),
+          O("不公开认，但私下会认", { d15: 1 }),
+          O("认，还会发给懂的人一起笑", { d15: 2 })
+        ]),
+
+        // 第 3 轮：5 道跨维情景题，每题同时观察 3 个维度，无特殊触发
+        Q("吵完架的半夜，你最可能处于哪种状态？", [
+          O("把手机扣过去，决定谁先说话谁是狗", { d1: 2, d7: 0, d13: 0 }),
+          O("编辑了三次“睡了吗”，最后只发个表情包", { d1: 1, d7: 2, d13: 1 }),
+          O("主动说“我刚才太冲了”，也希望对方来抱一下", { d1: 0, d7: 2, d13: 2 })
+        ], true),
+        Q("对方来道歉，但你其实还在嘴硬。你会怎么收场？", [
+          O("先硬着，心里已经软了，嘴上还要审两句", { d2: 2, d8: 2, d14: 0 }),
+          O("认真说清界限，也告诉对方台阶在哪", { d2: 0, d8: 1, d14: 2 }),
+          O("先接住关系，再慢慢把话说开", { d2: 1, d8: 2, d14: 2 })
+        ], true),
+        Q("结果或关系出现不确定时，你最可能？", [
+          O("先预演最坏结局，嘴上说无所谓，也绝不先提想念", { d3: 2, d9: 0, d15: 0 }),
+          O("会承认对方对自己有影响，但先看几天", { d3: 1, d9: 1, d15: 1 }),
+          O("把担心和想念讲出来，认自己就是很在意", { d3: 0, d9: 2, d15: 2 })
+        ], true),
+        Q("对方只回了“嗯嗯”，但你知道他平时话很多。你会？", [
+          O("不往心里去，直接问：“你还好吗？”", { d4: 0, d10: 0, d12: 0 }),
+          O("看一眼就算了，先观察是不是自己想多", { d4: 1, d10: 1, d12: 1 }),
+          O("反复看状态，想问又装作没事，最后冷回去", { d4: 2, d10: 2, d12: 2 })
+        ], true),
+        Q("你想让对方哄，但一时拉不下脸。最像你的做法是？", [
+          O("直接说：“我现在需要被哄，不绕弯。”", { d5: 0, d6: 0, d11: 0 }),
+          O("先发个委屈表情包，看看对方会不会接", { d5: 1, d6: 1, d11: 2 }),
+          O("说反话：“你忙你的。”——等对方听懂", { d5: 2, d6: 2, d11: 2 })
+        ], true)
+      ];
+
+      // ---------- Original inline SVG characters ----------
+      const FACE = `
+        <circle cx="155" cy="142" r="6" fill="#171522"/>
+        <circle cx="213" cy="142" r="6" fill="#171522"/>
+        <path d="M174 158 Q184 169 194 158" fill="none" stroke="#171522" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="137" cy="157" r="10" fill="#ff7da1" opacity=".55"/>
+        <circle cx="231" cy="157" r="10" fill="#ff7da1" opacity=".55"/>
+      `;
+      const svg = (body) => `<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"><ellipse cx="180" cy="276" rx="106" ry="16" fill="#171522" opacity=".16"/>${body}</svg>`;
+
+      function characterSvg(id) {
+        switch (id) {
+          case 1: return svg(`
+            <path d="M94 227 Q65 190 78 163" fill="none" stroke="#171522" stroke-width="17" stroke-linecap="round"/>
+            <path d="M94 227 Q65 190 78 163" fill="none" stroke="#ffd447" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="181" cy="153" r="88" fill="#ff7a3d" stroke="#171522" stroke-width="7"/>
+            <path d="M104 105 Q181 70 258 105" fill="none" stroke="#171522" stroke-width="17"/>
+            <path d="M113 104 Q181 78 250 104" fill="none" stroke="#fff1cf" stroke-width="8"/>
+            ${FACE}
+            <rect x="139" y="55" width="84" height="25" rx="10" fill="#ffd447" stroke="#171522" stroke-width="7"/>
+            <ellipse cx="273" cy="216" rx="62" ry="44" fill="#ff4f8b" stroke="#171522" stroke-width="7"/>
+            <ellipse cx="273" cy="212" rx="42" ry="27" fill="#fff1cf" stroke="#171522" stroke-width="5"/>
+            <path d="M284 196 L327 143" stroke="#171522" stroke-width="9" stroke-linecap="round"/>
+            <path d="M284 196 L327 143" stroke="#ffd447" stroke-width="4" stroke-linecap="round"/>
+            <path d="M55 119 L35 110 M58 142 L34 144 M69 166 L49 175" stroke="#ffd447" stroke-width="7" stroke-linecap="round"/>
+          `);
+          case 2: return svg(`
+            <path d="M75 255 H315" stroke="#ffd447" stroke-width="10" stroke-linecap="round"/>
+            <path d="M98 255 V228 M145 255 V228 M222 255 V228 M275 255 V228" stroke="#171522" stroke-width="8" stroke-linecap="round"/>
+            <rect x="110" y="124" width="140" height="103" rx="36" fill="#4f6bff" stroke="#171522" stroke-width="7"/>
+            <circle cx="180" cy="126" r="75" fill="#e7edff" stroke="#171522" stroke-width="7"/>
+            ${FACE}
+            <path d="M108 105 Q180 27 252 105 L242 123 H118 Z" fill="#ffd447" stroke="#171522" stroke-width="7"/>
+            <path d="M172 42 Q180 69 180 92" stroke="#171522" stroke-width="9" stroke-linecap="round"/>
+            <rect x="144" y="168" width="72" height="34" rx="10" fill="#ff914d" stroke="#171522" stroke-width="5"/>
+            <path d="M159 185 H201" stroke="#171522" stroke-width="6" stroke-linecap="round"/>
+            <rect x="260" y="177" width="60" height="48" rx="10" fill="#ffd447" stroke="#171522" stroke-width="6" transform="rotate(7 290 201)"/>
+            <path d="M276 190 l18 8 -13 9 17 7" fill="none" stroke="#171522" stroke-width="5" stroke-linejoin="round"/>
+          `);
+          case 3: return svg(`
+            <rect x="80" y="70" width="200" height="185" rx="36" fill="#66d2f2" stroke="#171522" stroke-width="7"/>
+            <rect x="105" y="91" width="150" height="134" rx="23" fill="#effcff" stroke="#171522" stroke-width="6"/>
+            <path d="M128 70 l12 23 13-23 M208 70 l14 28 13-28" fill="#effcff" stroke="#171522" stroke-width="5" stroke-linejoin="round"/>
+            <circle cx="158" cy="143" r="6" fill="#171522"/><circle cx="210" cy="143" r="6" fill="#171522"/>
+            <path d="M176 159 H192" stroke="#171522" stroke-width="6" stroke-linecap="round"/>
+            <path d="M178 107 L167 135 H185 L174 177" fill="none" stroke="#ff6b8f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="112" y="191" width="136" height="21" rx="9" fill="#8175ff" stroke="#171522" stroke-width="5"/>
+            <path d="M56 117 Q30 102 43 82 Q62 94 56 117 Q66 79 86 83 Q91 104 56 117" fill="#fff" stroke="#171522" stroke-width="5"/>
+            <path d="M292 145 l12-14 M300 168 h18 M289 192 l14 11" stroke="#8175ff" stroke-width="7" stroke-linecap="round"/>
+          `);
+          case 4: return svg(`
+            <path d="M109 112 Q72 92 66 57 Q100 52 125 88" fill="#ef4f64" stroke="#171522" stroke-width="7"/>
+            <path d="M251 112 Q288 92 294 57 Q260 52 235 88" fill="#ef4f64" stroke="#171522" stroke-width="7"/>
+            <path d="M92 162 Q108 89 180 82 Q252 89 268 162 L254 231 Q180 267 106 231 Z" fill="#ef4f64" stroke="#171522" stroke-width="7"/>
+            <path d="M130 116 Q180 91 230 116" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>
+            ${FACE}
+            <path d="M142 194 Q180 174 218 194 L207 229 Q180 243 153 229 Z" fill="#ffb1c7" stroke="#171522" stroke-width="5"/>
+            <path d="M180 194 C164 178 146 200 180 220 C214 200 196 178 180 194" fill="#fff1cf" stroke="#171522" stroke-width="4"/>
+            <path d="M80 130 l-22-9 M280 130 l22-9" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+          `);
+          case 5: return svg(`
+            <rect x="51" y="55" width="94" height="61" rx="24" fill="#fff" stroke="#171522" stroke-width="6"/>
+            <path d="M83 115 l-5 22 28-20" fill="#fff" stroke="#171522" stroke-width="6" stroke-linejoin="round"/>
+            <text x="98" y="95" text-anchor="middle" font-size="28" font-weight="900" fill="#171522" font-family="Arial, sans-serif">没事</text>
+            <rect x="224" y="96" width="91" height="61" rx="24" fill="#c9f36b" stroke="#171522" stroke-width="6"/>
+            <path d="M275 156 l8 22 8-22" fill="#c9f36b" stroke="#171522" stroke-width="6" stroke-linejoin="round"/>
+            <text x="269" y="135" text-anchor="middle" font-size="27" font-weight="900" fill="#171522" font-family="Arial, sans-serif">有事</text>
+            <circle cx="180" cy="169" r="75" fill="#704fff" stroke="#171522" stroke-width="7"/>
+            <path d="M126 149 Q180 116 234 149" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+            ${FACE}
+            <path d="M134 203 Q180 234 226 203" fill="none" stroke="#c9f36b" stroke-width="8" stroke-linecap="round"/>
+            <path d="M181 132 l-25 37 h23 l-8 37 33-52 h-24 z" fill="#ffd447" stroke="#171522" stroke-width="4" stroke-linejoin="round"/>
+          `);
+          case 6: return svg(`
+            <path d="M180 61 V31" stroke="#171522" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="180" cy="27" r="9" fill="#ffb84d" stroke="#171522" stroke-width="5"/>
+            <rect x="95" y="61" width="170" height="203" rx="41" fill="#20b8a6" stroke="#171522" stroke-width="7"/>
+            <rect x="116" y="84" width="128" height="122" rx="26" fill="#e7fff8" stroke="#171522" stroke-width="6"/>
+            <rect x="137" y="110" width="37" height="47" rx="15" fill="#171522"/>
+            <rect x="186" y="110" width="37" height="47" rx="15" fill="#171522"/>
+            <circle cx="156" cy="132" r="6" fill="#fff"/><circle cx="205" cy="132" r="6" fill="#fff"/>
+            <path d="M168 175 Q180 184 192 175" fill="none" stroke="#171522" stroke-width="5" stroke-linecap="round"/>
+            <rect x="131" y="218" width="98" height="27" rx="13" fill="#ffb84d" stroke="#171522" stroke-width="5"/>
+            <text x="180" y="238" text-anchor="middle" font-size="16" font-weight="900" fill="#171522" font-family="Arial, sans-serif">已读</text>
+            <path d="M73 131 l-24-12 M287 131 l24-12" stroke="#ffb84d" stroke-width="8" stroke-linecap="round"/>
+            <path d="M77 99 l-14-8 M283 99 l14-8" stroke="#ffb84d" stroke-width="6" stroke-linecap="round"/>
+          `);
+          case 7: return svg(`
+            <circle cx="170" cy="150" r="80" fill="#ff5c9a" stroke="#171522" stroke-width="7"/>
+            ${FACE}
+            <path d="M128 113 Q170 73 212 113" fill="none" stroke="#ffd84d" stroke-width="13" stroke-linecap="round"/>
+            <rect x="219" y="128" width="103" height="119" rx="15" fill="#65dfe7" stroke="#171522" stroke-width="7" transform="rotate(5 270 187)"/>
+            <path d="M237 151 l68 6" stroke="#171522" stroke-width="6"/>
+            <text x="271" y="214" text-anchor="middle" font-size="70" font-weight="900" fill="#171522" font-family="Arial, sans-serif">?</text>
+            <path d="M69 209 Q98 172 130 199 L142 245 H65 Z" fill="#fff" stroke="#171522" stroke-width="6"/>
+            <path d="M80 211 Q101 187 122 211" fill="#ffd84d" stroke="#171522" stroke-width="5"/>
+            <circle cx="91" cy="222" r="12" fill="#ff5c9a" stroke="#171522" stroke-width="4"/>
+            <circle cx="111" cy="230" r="11" fill="#c9f36b" stroke="#171522" stroke-width="4"/>
+          `);
+          case 8: return svg(`
+            <path d="M114 108 L97 55 144 84" fill="#ff9a86" stroke="#171522" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M230 108 L247 55 200 84" fill="#ff9a86" stroke="#171522" stroke-width="7" stroke-linejoin="round"/>
+            <ellipse cx="172" cy="171" rx="85" ry="94" fill="#ff9a86" stroke="#171522" stroke-width="7"/>
+            <path d="M246 213 Q310 218 309 164 Q307 137 284 137" fill="none" stroke="#171522" stroke-width="21" stroke-linecap="round"/>
+            <path d="M246 213 Q310 218 309 164 Q307 137 284 137" fill="none" stroke="#ff9a86" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="144" cy="161" r="7" fill="#171522"/><circle cx="199" cy="161" r="7" fill="#171522"/>
+            <path d="M163 181 Q172 188 181 181" fill="none" stroke="#171522" stroke-width="6" stroke-linecap="round"/>
+            <path d="M148 193 Q172 209 196 193" fill="none" stroke="#fff4e8" stroke-width="10" stroke-linecap="round"/>
+            <rect x="68" y="62" width="84" height="65" rx="9" fill="#ffd84d" stroke="#171522" stroke-width="7" transform="rotate(-4 110 95)"/>
+            <circle cx="120" cy="101" r="6" fill="#171522"/>
+            <path d="M86 75 H135" stroke="#fff" stroke-width="8"/>
+            <path d="M100 126 V263 H250 V126" fill="none" stroke="#171522" stroke-width="10" stroke-linecap="round"/>
+          `);
+          case 9: return svg(`
+            <path d="M87 253 L168 78 M122 253 L203 78" stroke="#171522" stroke-width="11" stroke-linecap="round"/>
+            <path d="M102 214 H183 M117 178 H198 M133 141 H214 M148 105 H229" stroke="#171522" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="206" cy="164" r="79" fill="#b7e54b" stroke="#171522" stroke-width="7"/>
+            <rect x="164" y="106" width="86" height="76" rx="26" fill="#171522"/>
+            <rect x="177" y="119" width="60" height="32" rx="12" fill="#ff7a3d"/>
+            <path d="M187 164 H227" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+            <path d="M206 84 V63 M169 93 l-11-16 M243 93 l11-16" stroke="#171522" stroke-width="7" stroke-linecap="round"/>
+            <path d="M284 172 l17-7 M288 198 h20 M280 222 l16 10" stroke="#ff7a3d" stroke-width="7" stroke-linecap="round"/>
+            <path d="M55 239 l-17 9 M63 218 l-20-1 M61 196 l-17-9" stroke="#ffd447" stroke-width="7" stroke-linecap="round"/>
+          `);
+          case 10: return svg(`
+            <path d="M95 184 Q72 112 124 70 Q180 42 236 70 Q288 112 265 184 Q242 252 180 266 Q118 252 95 184 Z" fill="#b97042" stroke="#171522" stroke-width="7"/>
+            <path d="M126 117 Q180 78 234 117 Q259 157 245 197 Q210 224 180 213 Q150 224 115 197 Q101 157 126 117 Z" fill="#ffd7a3" stroke="#171522" stroke-width="5"/>
+            ${FACE}
+            <path d="M118 91 l21 27 -26 13 M241 90 l-22 28 27 13 M180 60 v35" fill="none" stroke="#171522" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M137 205 Q180 182 223 205" fill="none" stroke="#cc4e7a" stroke-width="8" stroke-linecap="round"/>
+            <path d="M262 206 l23 9 M268 228 l16 17" stroke="#ffb35c" stroke-width="7" stroke-linecap="round"/>
+          `);
+          case 11: return svg(`
+            <circle cx="155" cy="167" r="81" fill="#2f6bff" stroke="#171522" stroke-width="7"/>
+            ${FACE}
+            <path d="M111 111 Q155 75 199 111" fill="none" stroke="#55dce3" stroke-width="14" stroke-linecap="round"/>
+            <rect x="205" y="89" width="112" height="170" rx="31" fill="#e9f0ff" stroke="#171522" stroke-width="7" transform="rotate(4 261 174)"/>
+            <circle cx="262" cy="127" r="26" fill="#ffd84d" stroke="#171522" stroke-width="6"/>
+            <path d="M252 127 l8 8 14-18" fill="none" stroke="#171522" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M231 177 H286 V235 H231 Z" fill="#55dce3" stroke="#171522" stroke-width="6"/>
+            <circle cx="258" cy="205" r="10" fill="#fff" stroke="#171522" stroke-width="4"/>
+            <path d="M74 186 Q50 182 54 160" fill="none" stroke="#ffd84d" stroke-width="14" stroke-linecap="round"/>
+          `);
+          case 12: return svg(`
+            <path d="M119 99 L100 56 146 83" fill="#62d88b" stroke="#171522" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M224 99 L243 56 197 83" fill="#62d88b" stroke="#171522" stroke-width="7" stroke-linejoin="round"/>
+            <ellipse cx="172" cy="168" rx="86" ry="95" fill="#62d88b" stroke="#171522" stroke-width="7"/>
+            <circle cx="144" cy="158" r="7" fill="#171522"/><circle cx="199" cy="158" r="7" fill="#171522"/>
+            <path d="M164 179 Q172 187 181 179" fill="none" stroke="#171522" stroke-width="6" stroke-linecap="round"/>
+            <rect x="82" y="119" width="72" height="59" rx="17" fill="#eaffef" stroke="#171522" stroke-width="6" transform="rotate(-5 118 148)"/>
+            <rect x="93" y="131" width="28" height="31" rx="5" fill="none" stroke="#171522" stroke-width="5"/>
+            <rect x="99" y="137" width="8" height="19" fill="#d84c7d"/>
+            <rect x="250" y="151" width="35" height="40" rx="8" fill="#ffca4b" stroke="#171522" stroke-width="6"/>
+            <path d="M258 151 v-12 M269 151 v-12" stroke="#171522" stroke-width="6"/>
+            <path d="M315 171 H295 Q278 171 266 192" fill="none" stroke="#171522" stroke-width="12" stroke-linecap="round"/>
+            <path d="M315 171 H295 Q278 171 266 192" fill="none" stroke="#ffca4b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M228 71 l-18 40 h25 l-11 44 38-58 h-28 z" fill="#ffca4b" stroke="#171522" stroke-width="5" stroke-linejoin="round"/>
+          `);
+          default: return svg(`
+            <path d="M81 252 V147 H281 V252" fill="#7352ff" stroke="#171522" stroke-width="7"/>
+            <path d="M60 147 L181 68 302 147 Z" fill="#4edfe5" stroke="#171522" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M118 108 L99 54 147 83" fill="#e9e5ff" stroke="#171522" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M227 109 L247 63 203 84" fill="#e9e5ff" stroke="#171522" stroke-width="7" stroke-linejoin="round" stroke-dasharray="12 9"/>
+            <circle cx="174" cy="166" r="73" fill="#efebff" stroke="#171522" stroke-width="7"/>
+            <circle cx="149" cy="159" r="7" fill="#171522"/>
+            <circle cx="201" cy="159" r="7" fill="#b9aee8" stroke="#171522" stroke-width="3" stroke-dasharray="5 5"/>
+            <path d="M160 184 Q176 194 193 181" fill="none" stroke="#171522" stroke-width="6" stroke-linecap="round"/>
+            <path d="M216 146 Q257 128 284 166" fill="none" stroke="#4edfe5" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 11"/>
+            <circle cx="281" cy="164" r="8" fill="#dc4faa" stroke="#171522" stroke-width="4"/>
+            <text x="260" y="110" text-anchor="middle" font-size="46" font-weight="900" fill="#ffd84d" stroke="#171522" stroke-width="2" font-family="Arial, sans-serif">?</text>
+            <path d="M137 224 l28-22 40 24 35-20" fill="none" stroke="#4edfe5" stroke-width="7" stroke-linejoin="round"/>
+          `);
+        }
+      }
+
+      // ---------- State & DOM ----------
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      const dom = {
+        screens: {
+          landing: $("#screen-landing"),
+          quiz: $("#screen-quiz"),
+          result: $("#screen-result")
+        },
+        startBtn: $("#startBtn"),
+        resumeNote: $("#resumeNote"),
+        resumeText: $("#resumeText"),
+        resumeBtn: $("#resumeBtn"),
+        quizBackBtn: $("#quizBackBtn"),
+        quizCurrent: $("#quizCurrent"),
+        quizProgress: $("#quizProgress"),
+        questionStep: $("#questionStep"),
+        questionTitle: $("#questionTitle"),
+        bridgeFlag: $("#bridgeFlag"),
+        optionList: $("#optionList"),
+        analyzeOverlay: $("#analyzeOverlay"),
+        resultPoster: $("#resultPoster"),
+        resultEyebrow: $("#resultEyebrow"),
+        resultTitle: $("#resultTitle"),
+        resultSubtitle: $("#resultSubtitle"),
+        reportIntro: $("#reportIntro"),
+        moduleVisual: $("#moduleVisual"),
+        storyDeck: $("#storyDeck"),
+        matchEvidence: $("#matchEvidence"),
+        galleryGrid: $("#galleryGrid"),
+        galleryModal: $("#galleryModal"),
+        posterModal: $("#posterModal"),
+        methodModal: $("#methodModal"),
+        toast: $("#toast")
+      };
+
+      let state = {
+        screen: "landing",
+        current: 0,
+        answers: Array(TOTAL_QUESTIONS).fill(null),
+        result: null
+      };
+      let transitionLocked = false;
+      let toastTimer = 0;
+      let posterObjectUrl = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (Array.isArray(saved.answers) && saved.answers.length === TOTAL_QUESTIONS) {
+            state.answers = saved.answers.map(v => Number.isInteger(v) && v >= 0 && v <= 2 ? v : null);
+            state.current = Math.max(0, Math.min(TOTAL_QUESTIONS - 1, Number(saved.current) || 0));
+          }
+        } catch (error) {
+          // Local storage can be unavailable in hardened private browsing; the test still works.
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            answers: state.answers,
+            current: state.current
+          }));
+        } catch (error) {}
+      }
+
+      function clearSaved() {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (error) {}
+      }
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        dom.toast.textContent = message;
+        dom.toast.classList.add("show");
+        toastTimer = setTimeout(() => dom.toast.classList.remove("show"), 2400);
+      }
+
+      function showScreen(name) {
+        state.screen = name;
+        Object.entries(dom.screens).forEach(([key, node]) => node.classList.toggle("active", key === name));
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      function refreshLanding() {
+        const answered = state.answers.filter(v => v !== null).length;
+        const complete = answered === TOTAL_QUESTIONS;
+        if (complete) {
+          dom.resumeText.textContent = "上次已经测完，可以重看结果。";
+          dom.resumeBtn.textContent = "查看结果";
+          dom.resumeNote.classList.add("show");
+          dom.startBtn.textContent = "重新开始观测 ↗";
+        } else if (answered > 0) {
+          dom.resumeText.textContent = `上次做到第 ${answered} 题。`;
+          dom.resumeBtn.textContent = "继续";
+          dom.resumeNote.classList.add("show");
+          dom.startBtn.textContent = "重新开始观测 ↗";
+        } else {
+          dom.resumeNote.classList.remove("show");
+          dom.startBtn.textContent = "开始嘴硬观测 ↗";
+        }
+      }
+
+      function startFresh() {
+        state.answers = Array(TOTAL_QUESTIONS).fill(null);
+        state.current = 0;
+        state.result = null;
+        clearSaved();
+        showScreen("quiz");
+        renderQuestion();
+      }
+
+      function resumeQuiz() {
+        const firstBlank = state.answers.findIndex(v => v === null);
+        if (firstBlank === -1) {
+          showResult(computeResult(state.answers));
+          return;
+        }
+        state.current = firstBlank;
+        showScreen("quiz");
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        transitionLocked = false;
+        const index = state.current;
+        const question = questions[index];
+        const answered = state.answers.filter(v => v !== null).length;
+        dom.quizCurrent.textContent = String(index + 1).padStart(2, "0");
+        dom.quizProgress.style.width = `${(answered / TOTAL_QUESTIONS) * 100}%`;
+        dom.quizBackBtn.style.visibility = index === 0 ? "hidden" : "visible";
+        dom.questionStep.textContent = question.bridge
+          ? "跨维情景题 · 第 35 步"
+          : (index < 15 ? `第一反应 · ${String(index + 1).padStart(2, "0")}` : `再确认一次 · ${String(index + 1).padStart(2, "0")}`);
+        dom.questionTitle.textContent = question.text;
+        dom.bridgeFlag.classList.toggle("show", question.bridge);
+        dom.optionList.innerHTML = "";
+        question.options.forEach((option, optionIndex) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "option-btn" + (state.answers[index] === optionIndex ? " selected" : "");
+          button.dataset.option = String(optionIndex);
+          button.innerHTML = `
+            <span class="option-letter">${String.fromCharCode(65 + optionIndex)}</span>
+            <span class="option-text">${option.text}</span>
+            <span class="option-check" aria-hidden="true">✓</span>
+          `;
+          button.addEventListener("click", () => chooseOption(optionIndex));
+          dom.optionList.appendChild(button);
+        });
+      }
+
+      function chooseOption(optionIndex) {
+        if (transitionLocked) return;
+        transitionLocked = true;
+        state.answers[state.current] = optionIndex;
+        saveState();
+        $$(".option-btn", dom.optionList).forEach((btn, index) => {
+          btn.classList.toggle("selected", index === optionIndex);
+        });
+        const answered = state.answers.filter(v => v !== null).length;
+        dom.quizProgress.style.width = `${(answered / TOTAL_QUESTIONS) * 100}%`;
+        window.setTimeout(() => {
+          if (state.current < TOTAL_QUESTIONS - 1) {
+            state.current += 1;
+            saveState();
+            renderQuestion();
+          } else {
+            finishQuiz();
+          }
+        }, 210);
+      }
+
+      function goBack() {
+        if (state.current > 0) {
+          state.current -= 1;
+          saveState();
+          renderQuestion();
+        }
+      }
+
+      function finishQuiz() {
+        showScreen("result");
+        dom.analyzeOverlay.classList.add("show");
+        dom.resultPoster.innerHTML = "";
+        window.setTimeout(() => {
+          const computed = computeResult(state.answers);
+          state.result = computed;
+          state.current = TOTAL_QUESTIONS - 1;
+          saveState();
+          dom.analyzeOverlay.classList.remove("show");
+          showResult(computed);
+        }, 900);
+      }
+
+      // ---------- Scoring ----------
+      function computeResult(answers) {
+        if (!Array.isArray(answers) || answers.length !== TOTAL_QUESTIONS) {
+          throw new Error("答题数据不完整");
+        }
+        const raw = Array(TOTAL_DIMENSIONS).fill(0);
+        const observations = Array(TOTAL_DIMENSIONS).fill(0);
+        questions.forEach((question, qIndex) => {
+          const choice = answers[qIndex];
+          if (!Number.isInteger(choice) || !question.options[choice]) {
+            throw new Error(`第 ${qIndex + 1} 题未作答`);
+          }
+          const effects = question.options[choice].effects;
+          Object.entries(effects).forEach(([key, value]) => {
+            const dIndex = Number(key.slice(1)) - 1;
+            raw[dIndex] += value;
+            observations[dIndex] += 1;
+          });
+        });
+        const levels = raw.map(value => value <= 2 ? 0 : value <= 4 ? 1 : 2);
+        const ranked = identities.slice(0, TOTAL_TEMPLATES).map(identity => {
+          const distance = identity.template.reduce((sum, target, index) => sum + Math.abs(target - levels[index]), 0);
+          const similarity = Math.round((1 - distance / MAX_DISTANCE) * 100);
+          return { identity, distance, similarity };
+        }).sort((a, b) => a.distance - b.distance || a.identity.id - b.identity.id);
+
+        const best = ranked[0];
+        const fallback = best.similarity < MATCH_THRESHOLD ? identities[TOTAL_TEMPLATES] : null;
+        return {
+          raw,
+          observations,
+          levels,
+          vectorCode: levels.map(level => LEVEL_CHAR[level]).join(""),
+          ranked,
+          winner: fallback || best.identity,
+          best,
+          isFallback: Boolean(fallback)
+        };
+      }
+
+      function buildAnalysis(computed) {
+        const targetIdentity = computed.isFallback ? computed.best.identity : computed.winner;
+        const target = targetIdentity.template;
+        const comparisons = dimensions.map((dimension, index) => {
+          const level = computed.levels[index];
+          const targetLevel = target[index];
+          const delta = level - targetLevel;
+          const distance = Math.abs(delta);
+          const insight = dimensionInsights[dimension.id];
+          return {
+            dimension,
+            index,
+            level,
+            targetLevel,
+            delta,
+            distance,
+            exact: distance === 0,
+            brief: insight.brief[level],
+            high: insight.high,
+            low: insight.low
+          };
+        });
+        const exact = comparisons.filter(item => item.distance === 0).length;
+        const near = comparisons.filter(item => item.distance === 1).length;
+        const far = comparisons.filter(item => item.distance === 2).length;
+        const topThree = comparisons
+          .map(item => ({
+            ...item,
+            salience: Math.pow(item.level - 1, 2) * 2
+              + (item.exact ? 1.5 : 0)
+              + Math.abs(item.targetLevel - 1) * .35
+              - item.index * .001
+          }))
+          .sort((a, b) => b.salience - a.salience)
+          .slice(0, 3)
+          .sort((a, b) => a.index - b.index);
+        const differences = comparisons
+          .filter(item => item.distance > 0)
+          .sort((a, b) => b.distance - a.distance || b.targetLevel - a.targetLevel || a.index - b.index);
+        const strongestDifference = differences[0] || null;
+        const signatureLabel = topThree
+          .map(item => `${item.dimension.short}${LEVEL_CHAR[item.level]}`)
+          .join(" / ");
+        const likeInsight = `最显眼的三处是「${signatureLabel}」：${topThree.map(item => item.brief).join("，")}。`;
+        let diffInsight;
+        if (!strongestDifference) {
+          diffInsight = `15 个维度全部与模板同频，你几乎就是这个身份的“标准态”。`;
+        } else {
+          const comparisonPhrase = strongestDifference.delta > 0
+            ? strongestDifference.high
+            : strongestDifference.low;
+          const levelPair = `${LEVEL_CHAR[strongestDifference.level]} vs ${LEVEL_CHAR[strongestDifference.targetLevel]}`;
+          if (computed.isFallback) {
+            diffInsight = `关键偏差在「${strongestDifference.dimension.name}」：你比模板${comparisonPhrase}（${levelPair}）。总距离 ${computed.best.distance}/30，相似度 ${computed.best.similarity}%，未达到 60%。`;
+          } else {
+            diffInsight = `在「${strongestDifference.dimension.name}」上你比模板${comparisonPhrase}（${levelPair}）。这是你与「${targetIdentity.name}」最明显的不一样。`;
+          }
+        }
+        return {
+          targetIdentity,
+          comparisons,
+          exact,
+          near,
+          far,
+          topThree,
+          strongestDifference,
+          analysisTitle: computed.isFallback ? "为什么没有硬判" : `为什么是「${targetIdentity.name}」`,
+          likeInsight,
+          diffInsight,
+          diffLabel: computed.isFallback ? "关键缺口" : "不完全一样"
+        };
+      }
+
+      function totalStats(result) {
+        return {
+          vectorCode: result.vectorCode,
+          winner: result.winner.name,
+          bestName: result.best.identity.name,
+          bestSimilarity: result.best.similarity,
+          fallback: result.isFallback
+        };
+      }
+
+      function renderPoster(computed) {
+        const identity = computed.winner;
+        const palette = identity.palette;
+        const profile = storyProfiles[identity.id];
+        const relationBadge = computed.isFallback
+          ? `隐藏款嘴硬 ${computed.best.similarity}%`
+          : `${identity.family.replace(" · ", "·")}嘴硬 ${computed.best.similarity}%`;
+
+        dom.resultPoster.style.setProperty("--p1", palette.p1);
+        dom.resultPoster.style.setProperty("--p2", palette.p2);
+        dom.resultPoster.style.setProperty("--p3", palette.p3);
+        dom.resultPoster.style.setProperty("--soft", palette.soft);
+        dom.resultPoster.innerHTML = `
+          <div class="poster-paper">
+            <div class="poster-top">
+              <span class="poster-logo"><i></i>嘴硬观测局 · 1.0</span>
+              <img class="poster-qr-top" src="${XHS_QR_DATA_URI}" alt="云间答案铺小红书主页二维码">
+            </div>
+            <div class="poster-hero">
+              <div class="poster-art">${characterSvg(identity.id)}</div>
+              <div class="poster-title">
+                <span class="poster-family">${identity.family}</span>
+                <h2 class="poster-name">${identity.name}</h2>
+              </div>
+            </div>
+            <p class="poster-tagline">${identity.tagline}</p>
+            <div class="poster-story-stack">
+              <div class="poster-contrast">
+                <div class="contrast-side"><span>表面</span><p>${profile.surface}</p></div>
+                <div class="contrast-side"><span>其实</span><p>${profile.inside}</p></div>
+              </div>
+              <div class="poster-contrast">
+                <div class="contrast-side"><span>吵架时</span><p>${profile.fightFirst}</p></div>
+                <div class="contrast-side"><span>其实想</span><p>${profile.fightReal}</p></div>
+              </div>
+              <div class="poster-contrast">
+                <div class="contrast-side"><span>嘴上说</span><p>${profile.say}</p></div>
+                <div class="contrast-side"><span>心里想</span><p>${profile.mean}</p></div>
+              </div>
+            </div>
+            <div class="poster-relations">
+              <div class="relation-head"><span>相处里怎么体现</span><b>${relationBadge}</b></div>
+              <div class="relation-mini"><em>别把谁逼退</em><p>${profile.pushAway}</p></div>
+              <div class="relation-mini"><em>谁最吃你</em><p>${profile.bestMatch}</p></div>
+              <div class="relation-mini quote-row"><em>嘴替金句</em><p>${identity.quote}</p></div>
+            </div>
+            <div class="poster-prompt"><span>发给谁</span>${identity.sharePrompt}</div>
+            <div class="poster-footer">
+              <p class="poster-disclaimer">仅供娱乐和自我观察参考，不构成心理诊断或关系建议。</p>
+            </div>
+          </div>
+        `;
+
+        dom.resultEyebrow.textContent = computed.isFallback
+          ? "HIDDEN EDITION · 第 13 隐藏款"
+          : "OBSERVATION COMPLETE · 结果已锁定";
+        dom.resultTitle.textContent = computed.isFallback
+          ? "隐藏款「薛定谔派」出现了。"
+          : `你是「${identity.name}」。`;
+        dom.resultSubtitle.textContent = computed.isFallback
+          ? `你和最接近的「${computed.best.identity.name}」有 ${computed.best.similarity}% 轮廓贴合，没达到 60%，所以没有硬塞答案，落到了第 13 隐藏款。`
+          : `先把这张竖版结果卡发给那个最该看懂你的人。`;
+      }
+
+      function renderReport(computed) {
+        const identity = computed.winner;
+        const profile = storyProfiles[identity.id];
+        const palette = identity.palette;
+        dom.reportIntro.textContent = computed.isFallback
+          ? "隐藏款不是“没测出来”。是 12 种身份都像你一点，又都没把你说明白。下面用 5 条状态轴和 4 个日常瞬间读你。"
+          : `下面不再堆 15 行参数。把你和「${identity.name}」的 15 个偏向压成 5 条状态轴，再用 4 个日常瞬间看它会怎么发生。`;
+
+        dom.moduleVisual.innerHTML = `
+          <div class="module-board-head">
+            <h3>五大模块 · 你的状态轴</h3>
+            <span>越靠右，越接近右侧状态</span>
+          </div>
+          ${groups.map((group, groupIndex) => {
+            const score = Math.round(computed.levels.slice(groupIndex * 3, groupIndex * 3 + 3).reduce((sum, level) => sum + level, 0) / 6 * 100);
+            const state = score >= 67 ? group.right : score <= 33 ? group.left : "两边拉扯";
+            return `
+              <div class="module-row">
+                <div class="module-row-top"><b>${group.name}</b><span>${state}</span></div>
+                <div class="scale-track"><i class="scale-knob" style="--pos:${score}"></i></div>
+                <div class="scale-poles"><span>${group.left}</span><span>${group.right}</span></div>
+              </div>
+            `;
+          }).join("")}
+        `;
+
+        dom.storyDeck.style.setProperty("--pc1", palette.p1);
+        dom.storyDeck.style.setProperty("--pc2", palette.p2);
+        dom.storyDeck.style.setProperty("--pc3", palette.p3);
+        dom.storyDeck.innerHTML = `
+          <article class="plot-card">
+            <span class="plot-kicker">反差 01</span>
+            <h3 class="plot-title">表面 / 其实</h3>
+            <div class="plot-line"><em>表面</em><p>${profile.surface}</p></div>
+            <div class="plot-line"><em>其实</em><p>${profile.inside}</p></div>
+          </article>
+          <article class="plot-card">
+            <span class="plot-kicker">反差 02</span>
+            <h3 class="plot-title">吵架时 / 其实想</h3>
+            <div class="plot-line"><em>当时</em><p>${profile.fightFirst}</p></div>
+            <div class="plot-line"><em>其实想</em><p>${profile.fightReal}</p></div>
+          </article>
+          <article class="plot-card">
+            <span class="plot-kicker">反差 03</span>
+            <h3 class="plot-title">嘴上说 / 心里想</h3>
+            <div class="plot-line"><em>嘴上说</em><p>${profile.say}</p></div>
+            <div class="plot-line"><em>心里想</em><p>${profile.mean}</p></div>
+          </article>
+          <article class="plot-card wide">
+            <span class="plot-kicker">相处里怎么用</span>
+            <h3 class="plot-title">把你的嘴硬翻译给对方听</h3>
+            <div class="relation-row"><b>别把谁逼退</b><p>${profile.pushAway}</p></div>
+            <div class="relation-row"><b>谁最吃你</b><p>${profile.bestMatch}</p></div>
+            <div class="relation-row quote-row"><b>嘴替金句</b><p>${identity.quote}</p></div>
+          </article>
+        `;
+        dom.matchEvidence.textContent = computed.isFallback
+          ? `你与「${computed.best.identity.name}」最接近的轮廓贴合度是 ${computed.best.similarity}%，没有达到 60%。所以系统没有在 12 个正常身份里硬选，而是落到第 13 隐藏款「薛定谔派」。`
+          : `你与「${identity.name}」的整体轮廓贴合度是 ${computed.best.similarity}%。结果不是由某一道题决定，而是 15 个偏向同时比较之后的整体接近；它不是心理指数，也不是诊断结论。`;
+      }
+
+      function showResult(computed) {
+        state.result = computed;
+        showScreen("result");
+        renderPoster(computed);
+        renderReport(computed);
+      }
+
+      // ---------- Gallery ----------
+      function renderGallery() {
+        dom.galleryGrid.innerHTML = identities.map(identity => `
+          <article class="identity-tile ${identity.isFallback ? "fallback" : ""}" style="--p1:${identity.palette.p1};--p2:${identity.palette.p2};--p3:${identity.palette.p3};--soft:${identity.palette.soft}">
+            <span class="tile-no">${identity.isFallback ? "NO. 13 · 隐藏款" : `NO. ${String(identity.id).padStart(2, "0")} · ${identity.family}`}</span>
+            <div class="tile-art">${characterSvg(identity.id)}</div>
+            <h3>${identity.name}</h3>
+            <p>${identity.tagline}</p>
+          </article>
+        `).join("");
+      }
+
+      // ---------- Share actions ----------
+      async function copyText(text, successMessage) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.focus();
+            area.select();
+            document.execCommand("copy");
+            area.remove();
+          }
+          showToast(successMessage || "已复制");
+        } catch (error) {
+          showToast("复制失败，请手动长按文案复制");
+        }
+      }
+
+      function copyResultText() {
+        if (!state.result) return;
+        const identity = state.result.winner;
+        const copy = `我测出来是「${identity.name}」：${identity.tagline}\n${identity.sharePrompt}。\n#嘴硬观测局 #嘴硬人格测试`;
+        copyText(copy, "发圈文案已复制，配结果卡一起发");
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+        const lines = [];
+        let line = "";
+        const noStart = new Set("。，、！？；：）》】”’…".split(""));
+        const units = [];
+        for (const char of text) {
+          if (noStart.has(char) && units.length) units[units.length - 1] += char;
+          else units.push(char);
+        }
+        for (const unit of units) {
+          const test = line + unit;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = unit;
+            if (lines.length === maxLines) break;
+          } else {
+            line = test;
+          }
+        }
+        if (lines.length < maxLines && line) lines.push(line);
+        if (lines.length === maxLines) {
+          let consumed = lines.join("").length;
+          if (consumed < text.length) {
+            let last = lines[maxLines - 1];
+            while (ctx.measureText(last + "…").width > maxWidth && last.length > 1) last = last.slice(0, -1);
+            lines[maxLines - 1] = last + "…";
+          }
+        }
+        return lines;
+      }
+
+      function wrapBalancedTagline(ctx, text, maxWidth) {
+        if (ctx.measureText(text).width <= maxWidth) return [text];
+        const chars = Array.from(text);
+        const noStart = new Set("。，、！？；：）》】”’…".split(""));
+        let best = null;
+        for (let split = 1; split < chars.length; split++) {
+          const first = chars.slice(0, split).join("");
+          const second = chars.slice(split).join("");
+          if (noStart.has(chars[split])) continue;
+          const firstWidth = ctx.measureText(first).width;
+          const secondWidth = ctx.measureText(second).width;
+          if (firstWidth > maxWidth || secondWidth > maxWidth) continue;
+          const score = Math.abs(firstWidth - secondWidth);
+          if (!best || score < best.score) best = { lines: [first, second], score };
+        }
+        return best ? best.lines : wrapCanvasText(ctx, text, maxWidth, 3);
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      function drawSpacedText(ctx, text, x, y, spacing) {
+        let cursor = x;
+        for (const char of text) {
+          ctx.fillText(char, cursor, y);
+          cursor += ctx.measureText(char).width + spacing;
+        }
+      }
+
+      function loadImageSource(source) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = reject;
+          image.src = source;
+        });
+      }
+
+      function loadSvgImage(svgString) {
+        return loadImageSource("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString));
+      }
+
+      async function buildPosterCanvas() {
+        const computed = state.result;
+        if (!computed) throw new Error("暂无结果");
+        const identity = computed.winner;
+        const palette = identity.palette;
+        const profile = storyProfiles[identity.id];
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1440;
+        const ctx = canvas.getContext("2d");
+        const fontBody = '"Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';
+        const fontDisplay = '"Arial Black", "Microsoft YaHei", "PingFang SC", sans-serif';
+        const fontMono = '"Cascadia Mono", Consolas, monospace';
+        let qrImage = null;
+        try {
+          qrImage = await loadImageSource(XHS_QR_DATA_URI);
+        } catch (error) {}
+
+        // Night background
+        const bg = ctx.createLinearGradient(0, 0, 1080, 1440);
+        bg.addColorStop(0, "#0a0c1a");
+        bg.addColorStop(1, "#12162c");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1080, 1440);
+
+        // Decorative circles + halftone
+        ctx.globalAlpha = .95;
+        ctx.fillStyle = palette.p1;
+        ctx.beginPath();
+        ctx.arc(960, 60, 150, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = palette.p2;
+        ctx.beginPath();
+        ctx.arc(36, 1320, 125, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = .14;
+        ctx.fillStyle = "#ffffff";
+        for (let y = 12; y < 1440; y += 24) {
+          for (let x = 12; x < 1080; x += 24) {
+            ctx.beginPath();
+            ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        // Paper
+        ctx.save();
+        ctx.shadowColor = palette.p1;
+        ctx.shadowBlur = 0;
+        ctx.shadowOffsetX = 16;
+        ctx.shadowOffsetY = 18;
+        roundRect(ctx, 54, 48, 972, 1338, 54);
+        ctx.fillStyle = palette.soft;
+        ctx.fill();
+        ctx.restore();
+        ctx.strokeStyle = "#171522";
+        ctx.lineWidth = 9;
+        roundRect(ctx, 54, 48, 972, 1338, 54);
+        ctx.stroke();
+
+        // Top brand
+        ctx.fillStyle = palette.p2;
+        roundRect(ctx, 92, 89, 42, 42, 12);
+        ctx.fill();
+        ctx.strokeStyle = "#171522";
+        ctx.lineWidth = 6;
+        roundRect(ctx, 92, 89, 42, 42, 12);
+        ctx.stroke();
+        ctx.fillStyle = "#171522";
+        ctx.font = `900 23px ${fontMono}`;
+        ctx.fillText("嘴硬观测局 · 1.0", 152, 120);
+
+        // QR replaces the former top-right number badge.
+        const qrX = 910;
+        const qrY = 76;
+        const qrSize = 68;
+        ctx.fillStyle = "#ffffff";
+        roundRect(ctx, qrX, qrY, qrSize, qrSize, 11);
+        ctx.fill();
+        if (qrImage) {
+          ctx.save();
+          roundRect(ctx, qrX, qrY, qrSize, qrSize, 11);
+          ctx.clip();
+          ctx.drawImage(qrImage, qrX, qrY, qrSize, qrSize);
+          ctx.restore();
+        }
+        ctx.strokeStyle = "#171522";
+        ctx.lineWidth = 5;
+        roundRect(ctx, qrX, qrY, qrSize, qrSize, 11);
+        ctx.stroke();
+
+        // Character blob and image
+        ctx.save();
+        ctx.translate(70, 152);
+        const blob = ctx.createLinearGradient(0, 0, 400, 360);
+        blob.addColorStop(0, palette.p1);
+        blob.addColorStop(1, palette.p2);
+        ctx.beginPath();
+        ctx.ellipse(210, 210, 204, 180, -.12, 0, Math.PI * 2);
+        ctx.fillStyle = blob;
+        ctx.fill();
+        ctx.strokeStyle = "#171522";
+        ctx.lineWidth = 10;
+        ctx.stroke();
+        ctx.restore();
+
+        try {
+          const avatar = await loadSvgImage(characterSvg(identity.id));
+          ctx.drawImage(avatar, 26, 122, 520, 434);
+        } catch (error) {}
+
+        // Identity labels
+        ctx.fillStyle = palette.p2;
+        ctx.strokeStyle = "#171522";
+        ctx.lineWidth = 6;
+        roundRect(ctx, 536, 198, 260, 58, 29);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#171522";
+        ctx.font = `900 25px ${fontBody}`;
+        ctx.fillText(identity.family, 570, 237);
+
+        ctx.fillStyle = "#171522";
+        ctx.font = `950 ${identity.name.length >= 5 ? 80 : 96}px ${fontDisplay}`;
+        ctx.fillText(identity.name, 530, 361);
+
+        // Tagline
+        ctx.fillStyle = palette.p3;
+        ctx.font = `900 31px ${fontBody}`;
+        const taglines = wrapBalancedTagline(ctx, identity.tagline, 455);
+        taglines.forEach((line, i) => ctx.fillText(line, 536, 420 + i * 44));
+
+        // Three contrast plot cards
+        const storyCards = [
+          { leftLabel: "表面", rightLabel: "其实", left: profile.surface, right: profile.inside },
+          { leftLabel: "吵架时", rightLabel: "其实想", left: profile.fightFirst, right: profile.fightReal },
+          { leftLabel: "嘴上说", rightLabel: "心里想", left: profile.say, right: profile.mean }
+        ];
+        const storyX = 88;
+        const storyY = 618;
+        const storyW = 904;
+        const storyH = 94;
+        const storyGap = 10;
+        const halfW = storyW / 2;
+        storyCards.forEach((story, index) => {
+          const y = storyY + index * (storyH + storyGap);
+          ctx.save();
+          roundRect(ctx, storyX, y, storyW, storyH, 20);
+          ctx.clip();
+          ctx.fillStyle = "rgba(255,255,255,.84)";
+          ctx.fillRect(storyX, y, storyW, storyH);
+          ctx.fillStyle = palette.p2;
+          ctx.fillRect(storyX + halfW, y, halfW, storyH);
+          ctx.restore();
+          ctx.strokeStyle = "#171522";
+          ctx.lineWidth = 6;
+          roundRect(ctx, storyX, y, storyW, storyH, 20);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(storyX + halfW, y);
+          ctx.lineTo(storyX + halfW, y + storyH);
+          ctx.stroke();
+
+          [
+            { label: story.leftLabel, text: story.left, x: storyX, fill: palette.p1, color: "#ffffff" },
+            { label: story.rightLabel, text: story.right, x: storyX + halfW, fill: "#171522", color: "#ffffff" }
+          ].forEach(side => {
+            ctx.fillStyle = side.fill;
+            roundRect(ctx, side.x + 18, y + 10, 86, 28, 14);
+            ctx.fill();
+            ctx.fillStyle = side.color;
+            ctx.font = `900 17px ${fontBody}`;
+            ctx.textAlign = "center";
+            ctx.fillText(side.label, side.x + 61, y + 31);
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#171522";
+            ctx.font = `850 20px ${fontBody}`;
+            const lines = wrapBalancedTagline(ctx, side.text, 400);
+            lines.forEach((line, lineIndex) => {
+              ctx.fillText(line, side.x + 18, y + 64 + lineIndex * 24);
+            });
+          });
+        });
+
+        // Relationship playbook
+        const relationX = 88;
+        const relationY = 936;
+        const relationW = 904;
+        const relationH = 292;
+        ctx.fillStyle = "#171522";
+        roundRect(ctx, relationX + 8, relationY + 9, relationW, relationH, 20);
+        ctx.fill();
+        ctx.fillStyle = "#f7f7f7";
+        roundRect(ctx, relationX, relationY, relationW, relationH, 20);
+        ctx.fill();
+        ctx.strokeStyle = "#171522";
+        ctx.lineWidth = 5;
+        roundRect(ctx, relationX, relationY, relationW, relationH, 20);
+        ctx.stroke();
+
+        ctx.fillStyle = "#171522";
+        ctx.font = `950 28px ${fontBody}`;
+        ctx.fillText("相处里怎么体现", relationX + 22, relationY + 45);
+        const relationBadge = computed.isFallback
+          ? `隐藏款嘴硬 ${computed.best.similarity}%`
+          : `${identity.family.replace(" · ", "·")}嘴硬 ${computed.best.similarity}%`;
+        ctx.font = `900 19px ${fontBody}`;
+        const badgeW = ctx.measureText(relationBadge).width + 30;
+        ctx.fillStyle = palette.p3;
+        roundRect(ctx, relationX + relationW - 20 - badgeW, relationY + 15, badgeW, 34, 17);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.fillText(relationBadge, relationX + relationW - 20 - badgeW / 2, relationY + 40);
+        ctx.textAlign = "left";
+
+        const relationRows = [
+          { label: "别把谁逼退", text: profile.pushAway, y: relationY + 66, h: 42, size: 22, lines: 1, quote: false },
+          { label: "谁最吃你", text: profile.bestMatch, y: relationY + 122, h: 42, size: 22, lines: 1, quote: false },
+          { label: "嘴替金句", text: identity.quote, y: relationY + 180, h: 42, size: 25, lines: 2, quote: true }
+        ];
+        relationRows.forEach((row, index) => {
+          if (row.quote) {
+            ctx.fillStyle = "#f6dfe9";
+            roundRect(ctx, relationX + 16, row.y - 7, relationW - 32, 86, 14);
+            ctx.fill();
+          }
+          if (index > 0) {
+            ctx.strokeStyle = "rgba(23,21,34,.28)";
+            ctx.lineWidth = 3;
+            ctx.setLineDash([10, 8]);
+            ctx.beginPath();
+            ctx.moveTo(relationX + 22, row.y - 10);
+            ctx.lineTo(relationX + relationW - 22, row.y - 10);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = "#171522";
+          roundRect(ctx, relationX + 22, row.y, 132, row.h, 10);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `900 18px ${fontBody}`;
+          ctx.textAlign = "center";
+          ctx.fillText(row.label, relationX + 88, row.y + 28);
+          ctx.textAlign = "left";
+          ctx.fillStyle = row.quote ? palette.p3 : "#171522";
+          ctx.font = `${row.quote ? 900 : 780} ${row.size}px ${fontBody}`;
+          const lines = wrapCanvasText(ctx, row.text, 686, row.lines);
+          lines.forEach((line, lineIndex) => {
+            ctx.fillText(line, relationX + 174, row.y + (row.quote ? 30 : 31) + lineIndex * (row.quote ? 34 : 27));
+          });
+        });
+
+        // Standalone share bar
+        const shareX = 88;
+        const shareY = 1242;
+        const shareW = 904;
+        const shareH = 68;
+        ctx.fillStyle = "#171522";
+        roundRect(ctx, shareX + 7, shareY + 8, shareW, shareH, 18);
+        ctx.fill();
+        ctx.fillStyle = palette.p2;
+        roundRect(ctx, shareX, shareY, shareW, shareH, 18);
+        ctx.fill();
+        ctx.strokeStyle = "#171522";
+        ctx.lineWidth = 6;
+        roundRect(ctx, shareX, shareY, shareW, shareH, 18);
+        ctx.stroke();
+        ctx.fillStyle = "#171522";
+        roundRect(ctx, shareX + 18, shareY + 13, 118, 42, 21);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 20px ${fontBody}`;
+        ctx.textAlign = "center";
+        ctx.fillText("发给谁", shareX + 77, shareY + 41);
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#171522";
+        ctx.font = `900 25px ${fontBody}`;
+        ctx.fillText(identity.sharePrompt, shareX + 156, shareY + 42, 720);
+
+        // Disclaimer (always visible)
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(23,21,34,.58)";
+        ctx.font = `700 20px ${fontBody}`;
+        ctx.fillText("仅供娱乐和自我观察参考，不构成心理诊断或关系建议。", 540, 1372);
+        ctx.textAlign = "left";
+        return canvas;
+      }
+
+      async function openPosterPreview() {
+        if (!state.result) return;
+        const button = $("#savePosterBtn");
+        const original = button.textContent;
+        button.textContent = "正在生成 1080×1440 海报…";
+        button.disabled = true;
+        try {
+          const canvas = await buildPosterCanvas();
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png", 1));
+          if (!blob) throw new Error("无法导出图片");
+          if (posterObjectUrl) URL.revokeObjectURL(posterObjectUrl);
+          posterObjectUrl = URL.createObjectURL(blob);
+          const image = $("#generatedPosterImg");
+          image.src = posterObjectUrl;
+          const link = $("#downloadPosterLink");
+          link.href = posterObjectUrl;
+          link.download = `嘴硬观测局-${state.result.winner.name}.png`;
+          openModal("posterModal");
+        } catch (error) {
+          showToast("海报生成失败，请刷新后重试");
+          console.error(error);
+        } finally {
+          button.textContent = original;
+          button.disabled = false;
+        }
+      }
+
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove("open");
+        if (!$$(".modal.open").length) document.body.style.overflow = "";
+      }
+
+      // ---------- Event wiring ----------
+      function bindEvents() {
+        dom.startBtn.addEventListener("click", startFresh);
+        dom.resumeBtn.addEventListener("click", resumeQuiz);
+        dom.quizBackBtn.addEventListener("click", goBack);
+        $("#retakeBtn").addEventListener("click", () => {
+          if (confirm("重新测一次会清除上次答案，确定开始吗？")) startFresh();
+        });
+        $("#copyShareBtn").addEventListener("click", copyResultText);
+        $("#savePosterBtn").addEventListener("click", openPosterPreview);
+        dom.resultPoster.addEventListener("click", openPosterPreview);
+        dom.resultPoster.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openPosterPreview();
+          }
+        });
+        $("#openMethod").addEventListener("click", () => openModal("methodModal"));
+        $("#openGalleryFromResult").addEventListener("click", () => openModal("galleryModal"));
+        $(".brand").addEventListener("click", () => {
+          refreshLanding();
+          showScreen("landing");
+        });
+        document.addEventListener("click", event => {
+          const close = event.target.closest("[data-close]");
+          if (close) closeModal(document.getElementById(close.dataset.close));
+          if (event.target.classList.contains("modal")) closeModal(event.target);
+        });
+        document.addEventListener("keydown", event => {
+          const openModalNode = $(".modal.open");
+          if (event.key === "Escape" && openModalNode) {
+            closeModal(openModalNode);
+            return;
+          }
+          if (state.screen !== "quiz" || transitionLocked) return;
+          const key = event.key.toLowerCase();
+          const map = { "1": 0, "a": 0, "2": 1, "b": 1, "3": 2, "c": 2 };
+          if (Object.prototype.hasOwnProperty.call(map, key)) {
+            event.preventDefault();
+            chooseOption(map[key]);
+          } else if (event.key === "Backspace") {
+            event.preventDefault();
+            goBack();
+          }
+        });
+      }
+
+      function init() {
+        loadState();
+        $("#heroArt1").innerHTML = characterSvg(1);
+        $("#heroArt2").innerHTML = characterSvg(12);
+        $("#heroArt3").innerHTML = characterSvg(8);
+        renderGallery();
+        bindEvents();
+        refreshLanding();
+        // Expose a small read-only surface for deployment smoke tests.
+        window.MouthHardLab = Object.freeze({
+          computeResult,
+          questions,
+          identities,
+          dimensions,
+          groups,
+          version: "1.0"
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
